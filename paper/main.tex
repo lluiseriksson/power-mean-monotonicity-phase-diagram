@@ -556,8 +556,11 @@ Therefore $p_* \in (0, p_{\mathrm{crit}})$ is unique, $(p_*, y_{\mathrm{hi}}(p_*
 
 \begin{proof}[Proof of Theorem~\ref{thm:lower}]
 \emph{Computer-assisted certification of the 20-digit $p_*$ enclosure.}
-Set $p_- := 18023710934283062873 / 10^{20}$ and $p_+ := 18023710934283062874 / 10^{20}$.
-Take $y_0 := 2533925273246700398 / 10^{17} > 1$ and $\alpha_0 := 1856377095522251188 / 10^{19} \in (0, 1)$.
+Define the exact rational parameters
+\begin{align*}
+  p_- &:= \frac{18023710934283062873}{10^{20}}, & p_+ &:= \frac{18023710934283062874}{10^{20}}, \\
+  y_0 &:= \frac{2533925273246700398}{10^{17}} > 1, & \alpha_0 &:= \frac{1856377095522251188}{10^{19}} \in (0, 1).
+\end{align*}
 Then $\alpha_0 y_0 > 1$, and rigorous 256-bit FLINT-Arb evaluation in \texttt{verify/verify\_zero\_float.py} certifies
 \[
   Q(\alpha_0, y_0; p_-) < -2.25 \times 10^{-19} < 0,
