@@ -1,0 +1,33 @@
+import PowerMeanMonotonicity
+
+#print axioms PowerMeanMonotonicity.Sym2.half_master_identity
+#print axioms PowerMeanMonotonicity.Sym2.contraction_factor_identity
+#print axioms PowerMeanMonotonicity.Sym2.contraction_factor_le_one
+#print axioms PowerMeanMonotonicity.Sym2.half_sos_identity
+#print axioms PowerMeanMonotonicity.Sym2.half_sos_term1_nonneg
+#print axioms PowerMeanMonotonicity.Sym2.half_sos_term2_nonneg
+#print axioms PowerMeanMonotonicity.Sym2.half_g_nonneg_psd
+#print axioms PowerMeanMonotonicity.twobytwo_spectral_decomp
+#print axioms PowerMeanMonotonicity.kr_identity_r3
+#print axioms PowerMeanMonotonicity.kr_identity_r4
+#print axioms PowerMeanMonotonicity.kr_identity_r5
+#print axioms PowerMeanMonotonicity.kr_nonneg_r3
+#print axioms PowerMeanMonotonicity.kr_nonneg_r4
+#print axioms PowerMeanMonotonicity.kr_nonneg_r5
+#print axioms PowerMeanMonotonicity.offdiag_prod_nonneg
+#print axioms PowerMeanMonotonicity.rank1_discriminant_identity
+#print axioms PowerMeanMonotonicity.pyth_99_20_101
+#print axioms PowerMeanMonotonicity.thm2_witness_p3_neg
+#print axioms PowerMeanMonotonicity.pyth_12_5_13
+#print axioms PowerMeanMonotonicity.thm2_witness_p4_neg
+#print axioms PowerMeanMonotonicity.pyth_15_8_17
+#print axioms PowerMeanMonotonicity.thm2_witness_p6_neg
+#print axioms PowerMeanMonotonicity.pyth_899_60_901
+#print axioms PowerMeanMonotonicity.thm2_witness_p5_2_neg
+#print axioms PowerMeanMonotonicity.thm3_witness_q1_p2_neg
+#print axioms PowerMeanMonotonicity.thm3_witness_q4_p2_neg
+#print axioms PowerMeanMonotonicity.thm3_witness_qinf_p2_neg
+#print axioms PowerMeanMonotonicity.thm4_witness_p1_6_neg
+#print axioms PowerMeanMonotonicity.pyth_3_4_5
+#print axioms PowerMeanMonotonicity.thm4_witness_pm1_neg
+#print axioms PowerMeanMonotonicity.thm5_witness_qinf_p1_4_neg

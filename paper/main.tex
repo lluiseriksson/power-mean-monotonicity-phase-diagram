@@ -1,0 +1,813 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\id}{\operatorname{id}}
+
+\title{Complete Resolution of Audenaert and Kittaneh's Power Mean Monotonicity Conjecture and Schatten-\texorpdfstring{$q$}{q} Rigidity}
+
+\author{Llu\'{i}s Eriksson\\[3pt]
+\small Independent Researcher, \"{O}stersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For positive definite matrices $X, Y \in \PP_n$ and $p \in \RR$, the weighted matrix power mean is defined by $M_p(t; X, Y) = (t X^p + (1 - t) Y^p)^{1/p}$ for $p \neq 0$ and $M_0(t; X, Y) = \exp(t \log X + (1 - t) \log Y)$ for $p = 0$, with $t \in [0, 1]$.
+In his work on metric in-betweenness for operator means, Audenaert (2013) proved that $t \mapsto \|Y - M_p(t; X, Y)\|_2$ is monotonically nondecreasing for $1 \le p \le 2$.
+In their problem collection (2012, published 2017), Audenaert and Kittaneh posed Conjecture~2 predicting that Euclidean monotonicity persists for all $p \ge 2$, and asked whether monotonicity holds in general Schatten $q$-norm metrics $\delta_q(X, Y) = \|X - Y\|_q$.
+Dinh, Dumitru, and Franco (2017) established Euclidean monotonicity for $1/2 \le p \le 1$ and exhibited a single counterexample at $p = 6$, leaving the interval $(2, 6)$, the regime $p < 1/2$, and all norms $q \neq 2$ unresolved.
+
+We resolve Audenaert and Kittaneh's Conjecture~2 and their Schatten-$q$ question across all dimensions $n \ge 2$ and all real exponents $p$.
+First, we establish an exact global equivalence for every $n \ge 2$, $q \in [1, \infty]$, and $p \in \RR$: distance monotonicity, weighted in-betweenness, and positivity of the infinitesimal Loewner-gradient functional $g_{p,q}(Z, Y)$ on $\PP_n \times \PP_n$ are equivalent.
+Second, we refute Conjecture~2 for every $p > 2$ in every dimension $n \ge 2$, establishing the exact upper threshold $p_{\max}(2) = 2$.
+Third, we prove a sharp rigidity theorem for Schatten $q$-norms: for every $q \in [1, \infty] \setminus \{2\}$, every $p > 1$, and every $n \ge 2$, Schatten-$q$ monotonicity and weighted in-betweenness fail; thus $q = 2$ is the unique Schatten norm admitting any monotone power mean with $p > 1$.
+Fourth, we identify the exact Euclidean lower critical exponent $p_* = 0.1802371093428306287\ldots$ ($r_* = 1/p_* = 5.548246993341926023\ldots$), prove global failure for all $p < p_*$ (including the log-Euclidean mean $p = 0$ and all negative $p$, which fail in every Schatten norm $q \in [1, \infty]$) in every dimension $n \ge 2$, and prove the complete $2 \times 2$ characterization that Euclidean monotonicity holds on $\PP_2$ if and only if $p \in [p_*, 2]$, as well as an all-dimension rank-one characterization.
+Fifth, at $p = 1/2$ we prove universal monotonicity across all unitarily invariant norms and all dimensions $n \ge 1$ with the sharp quantitative contraction factor $1 - (1 - s/t)^2$, and for the operator norm ($q = \infty$) we derive the exact transcendental lower obstruction $((1 - p)/p)^{1 - p} = 2$ ($p_{\mathrm{op}} = 0.2771079188168522044\ldots$).
+All algebraic cores, rational witnesses, and 20-digit interval enclosures are independently certified in exact rational arithmetic, FLINT-Arb ball arithmetic, 120-digit \texttt{mpmath}, and \texttt{Init}-only Lean~4.36.0.
+
+\medskip
+\noindent\textbf{MSC 2020:} Primary 47A64, 15A45; Secondary 15A60, 47A63.
+
+\noindent\textbf{Keywords:} Matrix power means, Audenaert and Kittaneh conjecture, in-betweenness, distance monotonicity, Schatten norms, Loewner matrix, Birman, Koplienko, and Solomyak inequality.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $\PP_n$ denote the open cone of $n \times n$ complex Hermitian positive definite matrices, and let $\overline{\PP}_n$ be its closure of positive semidefinite matrices.
+Introduced in the operator setting by Bhagwat and Subramanian~\cite{BhagwatSubramanian1978}, the weighted matrix $p$-power mean of $X, Y \in \PP_n$ with weight $t \in [0, 1]$ is defined by
+\begin{equation}\label{eq:power-mean}
+  M_p(t; X, Y) :=
+  \begin{cases}
+    \bigl(t X^p + (1 - t) Y^p\bigr)^{1/p}, & p \in \RR \setminus \{0\}, \\[4pt]
+    \exp\bigl(t \log X + (1 - t) \log Y\bigr), & p = 0.
+  \end{cases}
+\end{equation}
+The family~\eqref{eq:power-mean} continuously interpolates the harmonic mean ($p = -1$), the log-Euclidean geometric mean ($p = 0$), the arithmetic mean ($p = 1$), and the quadratic mean ($p = 2$).
+Unlike scalar means, matrix means cannot in general be compared through the Loewner partial order.
+To formulate a geometric substitute for scalar in-betweenness, Audenaert~\cite{Audenaert2013} endowed $\PP_n$ with a metric $\delta$ and introduced two progressively stronger properties for a weighted matrix mean $\mu_t(X, Y)$:
+\begin{itemize}
+  \item \emph{Weighted in-betweenness:} $\delta(Y, \mu_t(X, Y)) \le \delta(Y, X)$ for all $X, Y \in \PP_n$ and all $t \in [0, 1]$.
+  \item \emph{Distance monotonicity:} the map $t \mapsto \delta(Y, \mu_t(X, Y))$ is monotonically nondecreasing on $[0, 1]$ for all $X, Y \in \PP_n$.
+\end{itemize}
+Audenaert~\cite{Audenaert2013} showed that Kubo and Ando means~\cite{KuboAndo1980} are distance-monotonic with respect to the Riemannian trace metric, whereas they fail Euclidean ($\delta_2(X, Y) = \|X - Y\|_2$) in-betweenness.
+In contrast, he proved that the weighted power mean $M_p(t; X, Y)$ is distance-monotonic with respect to the Euclidean (Hilbert-Schmidt) metric $\delta_2(X, Y) = \|X - Y\|_2$ for all $1 \le p \le 2$.
+
+In their influential problem compendium \emph{Problems and Conjectures in Matrix and Operator Inequalities}~\cite{AudenaertKittaneh2017} (circulated in 2012 as \texttt{arXiv:1201.5232}), Audenaert and Kittaneh posed the following conjecture (Section~3, Conjecture~2) and companion question:
+
+\begin{quote}
+\textbf{Conjecture~2 of Audenaert and Kittaneh~\cite{AudenaertKittaneh2017}.}
+\emph{Let $X$ and $Y$ be positive operators, and $0 \le t \le 1$.
+Then the function $t \mapsto \Tr\bigl(Y - (t X^p + (1 - t) Y^p)^{1/p}\bigr)^2$ increases monotonically for $p \ge 2$.}
+
+\smallskip
+\textbf{Companion Question~\cite[Section~3]{AudenaertKittaneh2017}.}
+\emph{Are the power means monotonic in other metrics as well, like the $L_q$ metric $\delta_q(X, Y) = \|X - Y\|_q$?}
+\end{quote}
+
+Here $\|A\|_q = (\Tr |A|^q)^{1/q}$ for $1 \le q < \infty$ and $\|A\|_\infty = \sigma_{\max}(A)$ denote the Schatten $q$-norms.
+Subsequent work by Dinh, Dumitru, and Franco~\cite{DinhDumitruFranco2017} extended Euclidean monotonicity downward to $1/2 \le p \le 1$ and exhibited a counterexample at $p = 6$, showing that Conjecture~2 fails for sufficiently large $p$.
+However, the entire interval $2 < p < 6$, the exact upper critical exponent $p_{\max}(2)$, the lower regime $p < 1/2$, the log-Euclidean and negative power means $p \le 0$, and the entire two-parameter $(p, q)$ phase diagram for general Schatten $q$-norms remained open.
+
+\subsection{Main results}
+
+In this paper we resolve all five regimes, obtaining a sharp global phase diagram across all dimensions $n \ge 2$, all exponents $p \in \RR$, and all Schatten norms $q \in [1, \infty]$.
+Throughout, for a Hermitian matrix $H$ and $q \in [1, \infty]$, let $D^+_H \|\cdot\|_q(\Delta) := \lim_{h \to 0^+} h^{-1}(\|H + h \Delta\|_q - \|H\|_q)$ denote the one-sided directional derivative of the convex norm $\|\cdot\|_q$ at $H$ in direction $\Delta$.
+Whenever $1 < q < \infty$ and $H \neq 0$, $\|\cdot\|_q$ is Fr\'echet differentiable at $H$ with
+\[
+  D^+_H \|\cdot\|_q(\Delta) = \|H\|_q^{1 - q} \Tr\bigl(G_q(H) \Delta\bigr), \qquad G_q(H) := |H|^{q - 2} H,
+\]
+and at $q = 2$ the factor $G_2(H) = H$ extends smoothly to $H = 0$.
+Whenever $q = 1$ and $H$ is invertible, $D^+_H \|\cdot\|_1(\Delta) = \Tr(\operatorname{sgn}(H)\Delta)$ with $G_1(H) := \operatorname{sgn}(H)$; whenever $q = \infty$ and $H$ has a unique eigenvalue $\lambda_*$ of maximum modulus $|\lambda_*| = \|H\|_\infty$ with unit eigenvector $u_*$, $D^+_H \|\cdot\|_\infty(\Delta) = \operatorname{sgn}(\lambda_*) \langle u_*, \Delta u_* \rangle = \Tr(G_\infty(H)\Delta)$ with $G_\infty(H) := \operatorname{sgn}(\lambda_*) u_* u_*^*$.
+
+For $Z, Y \in \PP_n$ and $p \in \RR$, define the tangent vector along the power-mean curve at $Z$ by
+\begin{equation}\label{eq:tangent-D}
+  \Delta_p(Z, Y) :=
+  \begin{cases}
+    D_{Z^p}(z \mapsto z^{1/p})\bigl[Z^p - Y^p\bigr], & p \neq 0, \\[4pt]
+    D_{\log Z}(\exp)\bigl[\log Z - \log Y\bigr], & p = 0,
+  \end{cases}
+\end{equation}
+and the infinitesimal Loewner-gradient functional
+\begin{equation}\label{eq:g-def}
+  \widetilde{g}_{p, q}(Z, Y) := D^+_{Z - Y}\|\cdot\|_q\bigl(\Delta_p(Z, Y)\bigr),
+\end{equation}
+together with its unnormalized polynomial form $g_{p, q}(Z, Y) := \Tr\bigl(G_q(Z - Y)\Delta_p(Z, Y)\bigr)$ at differentiable points (so $g_{p, 2}(Z, Y) = \Tr((Z - Y)\Delta_p(Z, Y))$ everywhere on $\PP_n \times \PP_n$).
+
+\begin{theorem}[Global Equivalence]\label{thm:equiv}
+Fix $n \ge 2$, $p \in \RR$, and $q \in [1, \infty]$.
+The following three assertions are equivalent:
+\begin{enumerate}
+  \item[\textup{(i)}] Distance monotonicity holds on $\PP_n$: for every $X, Y \in \PP_n$, the function $t \mapsto \|Y - M_p(t; X, Y)\|_q$ is nondecreasing on $[0, 1]$.
+  \item[\textup{(ii)}] Weighted in-betweenness holds on $\PP_n$: for every $X, Y \in \PP_n$ and every $t \in [0, 1]$, $\|Y - M_p(t; X, Y)\|_q \le \|Y - X\|_q$.
+  \item[\textup{(iii)}] Infinitesimal Loewner-gradient positivity holds on $\PP_n$: $\widetilde{g}_{p, q}(Z, Y) \ge 0$ for all $Z, Y \in \PP_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete Global Refutation of Audenaert and Kittaneh Conjecture~2]\label{thm:conj2}
+For every dimension $n \ge 2$ and every $p > 2$, Euclidean ($q = 2$) distance monotonicity and weighted in-betweenness of $M_p(t; X, Y)$ fail on $\PP_n$.
+Combined with Audenaert's positivity for $p \in [1, 2]$, the exact Euclidean upper critical exponent is
+\[
+  p_{\max}(2) = 2
+\]
+in every dimension $n \ge 2$.
+\end{theorem}
+
+\begin{theorem}[Schatten-$q$ Rigidity and Uniqueness of the Euclidean Metric]\label{thm:rigidity}
+For every dimension $n \ge 2$, every Schatten exponent $q \in [1, \infty] \setminus \{2\}$, and every $p > 1$, Schatten-$q$ distance monotonicity and weighted in-betweenness of $M_p(t; X, Y)$ fail on $\PP_n$.
+Consequently, $p_{\max}(q) = 1$ for every $q \in [1, \infty] \setminus \{2\}$, whereas $p_{\max}(2) = 2$: the Euclidean norm $q = 2$ is the unique Schatten norm admitting any distance-monotonic power mean with $p > 1$.
+\end{theorem}
+
+\begin{theorem}[Exact Euclidean Lower Critical Exponent $p_*$ and Complete $2 \times 2$ Phase Diagram]\label{thm:lower}
+For $p \in (0, 1/2)$, define on $[0, 1] \times (0, \infty)$ the rank-one functional
+\begin{equation}\label{eq:Q-def}
+  Q(\alpha, y; p) := (1 - \alpha y)(1 - \alpha y^p) + 2 p \alpha(1 - \alpha) y^{p + 1}.
+\end{equation}
+There exists a unique critical exponent $p_* \in (0, 1/2)$, with reciprocal $r_* := 1/p_*$, such that $\inf_{\alpha \in [0, 1],\, y > 0} Q(\alpha, y; p) \ge 0$ if and only if $p \in [p_*, 1/2)$.
+Equivalently, $(p_*, y_*)$ is the unique solution in $(0, 1/2) \times (1, \infty)$ to the coupled transcendental system
+\begin{align}
+  y^{\frac{1 - p}{2}} + y^{-\frac{1 - p}{2}} - 2 p y^{\frac{1 + p}{2}} &= 2\sqrt{1 - 2 p}, \label{eq:pstar-1} \\
+  (1 - p)\bigl(y^{-p} - y^{-1}\bigr) &= 2 p (1 + p), \label{eq:pstar-2}
+\end{align}
+and satisfies the certified rigorous enclosures
+\begin{align*}
+  p_* &\in \bigl[0.18023710934283062873,\; 0.18023710934283062874\bigr], \\
+  r_* = 1/p_* &\in \bigl[5.5482469933419260229,\; 5.5482469933419260233\bigr].
+\end{align*}
+Moreover:
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{All-dimension global refutation for $p < p_*$:} for every $n \ge 2$ and every $p \in (-\infty, p_*)$, Euclidean distance monotonicity and weighted in-betweenness fail on $\PP_n$.
+  Furthermore, for every $n \ge 2$, every $q \in [1, \infty]$, and every $p \le 0$ (including the log-Euclidean mean $p = 0$ and the harmonic mean $p = -1$), Schatten-$q$ distance monotonicity and weighted in-betweenness fail on $\PP_n$.
+  \item[\textup{(b)}] \emph{All-dimension rank-one characterization:} for every $n \ge 2$ and every rank-one projection $Z_0 = e_1 e_1^*$, the limiting inequality $g_{p, 2}(Z_0, Y) \ge 0$ holds for all $Y \in \overline{\PP}_n$ if and only if $p \in [p_*, 2]$.
+  \item[\textup{(c)}] \emph{Complete $2 \times 2$ phase diagram:} on $\PP_2$, Euclidean distance monotonicity (equivalently, weighted in-betweenness) holds if and only if $p \in [p_*, 2]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal $p = 1/2$ Monotonicity and Operator-Norm Obstruction]\label{thm:half-op}
+The following two sharp results govern the $p = 1/2$ and operator-norm regimes:
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Universal unitarily invariant monotonicity at $p = 1/2$:} for every dimension $n \ge 1$, every unitarily invariant norm $\|\cdot\|$ on $\CC^{n \times n}$, all $X, Y \in \PP_n$, and all $0 \le s \le t \le 1$ with $t > 0$,
+  \begin{equation}\label{eq:half-contraction}
+    \bigl\|Y - M_{1/2}(s; X, Y)\bigr\| \le \left(1 - \left(1 - \frac{s}{t}\right)^2\right) \bigl\|Y - M_{1/2}(t; X, Y)\bigr\| \le \bigl\|Y - M_{1/2}(t; X, Y)\bigr\|.
+  \end{equation}
+  In particular, $M_{1/2}$ is distance-monotonic and satisfies weighted in-betweenness in every Schatten $q$-norm ($1 \le q \le \infty$) and every Ky Fan norm in all dimensions.
+  \item[\textup{(b)}] \emph{Exact operator-norm lower obstruction:} let $p_{\mathrm{op}} \in (0, 1/2)$ be the unique root of the transcendental equation
+  \begin{equation}\label{eq:pop-eq}
+    \left(\frac{1 - p}{p}\right)^{1 - p} = 2, \qquad p_{\mathrm{op}} \in \bigl[0.27710791881685220446,\; 0.27710791881685220447\bigr].
+  \end{equation}
+  For every dimension $n \ge 2$ and every $p < p_{\mathrm{op}}$, operator-norm ($q = \infty$) distance monotonicity and weighted in-betweenness fail on $\PP_n$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:phase} summarizes the resulting global phase diagram across all $(p, q)$ regimes.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Global phase diagram of distance monotonicity and weighted in-betweenness for $M_p(t; X, Y)$ on $\PP_n$ ($n \ge 2$).}
+\label{tab:phase}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Norm / Metric & Regime $p$ & Status on $\PP_n$ ($n \ge 2$) & Reference \\
+\midrule
+Euclidean ($q = 2$) & $p > 2$ & \textbf{FAILS} for all $n \ge 2$ & Theorem~\ref{thm:conj2} \\
+Euclidean ($q = 2$) & $1 \le p \le 2$ & \textbf{HOLDS} for all $n \ge 2$ & Audenaert~\cite{Audenaert2013}, Prop.~\ref{prop:p12} \\
+Euclidean ($q = 2$) & $1/2 \le p \le 1$ & \textbf{HOLDS} for all $n \ge 2$ & \cite{DinhDumitruFranco2017}; $n=2$ Thm.~\ref{thm:lower} \\
+Euclidean ($q = 2$) & $p_* \le p < 1/2$ & \textbf{HOLDS} ($n = 2$ and all-$n$ rank-1) & Theorem~\ref{thm:lower}(b),(c) \\
+Euclidean ($q = 2$) & $p < p_*$ & \textbf{FAILS} for all $n \ge 2$ & Theorem~\ref{thm:lower}(a) \\
+\midrule
+Schatten $q \neq 2$ & $p > 1$ & \textbf{FAILS} for all $n \ge 2$, $q \neq 2$ & Theorem~\ref{thm:rigidity} \\
+All UIN $\|\cdot\|$ & $p = 1$ & \textbf{HOLDS} (linear), all $n \ge 1$ & Trivial ($\|Y - M_1\| = t\|Y - X\|$) \\
+All UIN $\|\cdot\|$ & $p = 1/2$ & \textbf{HOLDS}, factor $1 - (1 - s/t)^2$ & Theorem~\ref{thm:half-op}(a) \\
+Operator ($q = \infty$) & $p < p_{\mathrm{op}}$ & \textbf{FAILS} for all $n \ge 2$ & Theorem~\ref{thm:half-op}(b) \\
+All $q \in [1, \infty]$ & $p \le 0$ & \textbf{FAILS} for all $n \ge 2$, all $q$ & Theorem~\ref{thm:lower}(a) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Global Equivalence and Loewner Calculus}\label{sec:equiv}
+
+We recall the Daleckii and Krein Fr\'echet derivative formula~\cite[Theorem~V.3.3]{Bhatia1997}.
+For a $C^1$ scalar function $f$ on an open interval $I \subset \RR$ and a Hermitian matrix $A$ with spectrum in $I$ and spectral decomposition $A = U \diag(\lambda_1, \dots, \lambda_n) U^*$, the Fr\'echet derivative $D_A f[H]$ in Hermitian direction $H$ is given in the eigenbasis of $A$ by the Schur (Hadamard) product
+\[
+  \bigl(U^* D_A f[H] U\bigr)_{ij} = f^{[1]}(\lambda_i, \lambda_j) (U^* H U)_{ij},
+\]
+where $f^{[1]}(\lambda, \mu) = \frac{f(\lambda) - f(\mu)}{\lambda - \mu}$ for $\lambda \neq \mu$ and $f^{[1]}(\lambda, \lambda) = f'(\lambda)$.
+Applying this to $f(w) = w^{1/p}$ at $A = Z^p$ with eigenvalues $z_i^p$ ($Z = \diag(z_1, \dots, z_n)$ in its eigenbasis) yields the Loewner matrix $L^{(p)}(Z)$ with entries
+\begin{equation}\label{eq:loewner-p}
+  L^{(p)}_{ij}(Z) :=
+  \begin{cases}
+    \dfrac{z_i - z_j}{z_i^p - z_j^p}, & z_i \neq z_j, \\[6pt]
+    \dfrac{1}{p} z_i^{1 - p}, & z_i = z_j,
+  \end{cases}
+  \qquad (p \neq 0),
+\end{equation}
+and for $p = 0$ (applying $f(w) = e^w$ at $A = \log Z$ with eigenvalues $\log z_i$) the logarithmic-mean Loewner matrix
+\begin{equation}\label{eq:loewner-0}
+  L^{(0)}_{ij}(Z) :=
+  \begin{cases}
+    \dfrac{z_i - z_j}{\log z_i - \log z_j}, & z_i \neq z_j, \\[6pt]
+    z_i, & z_i = z_j.
+  \end{cases}
+\end{equation}
+Notice that for $p > 0$ and $p = 0$, every entry of $L^{(p)}(Z)$ is strictly positive, whereas for $p < 0$, every entry of $L^{(p)}(Z)$ is strictly negative.
+In the eigenbasis of $Z = \diag(z_1, \dots, z_n)$, the tangent matrix~\eqref{eq:tangent-D} has entries
+\begin{equation}\label{eq:delta-entries}
+  \bigl(\Delta_p(Z, Y)\bigr)_{ij} =
+  \begin{cases}
+    L^{(p)}_{ij}(Z)\bigl(Z^p - Y^p\bigr)_{ij}, & p \neq 0, \\[4pt]
+    L^{(0)}_{ij}(Z)\bigl(\log Z - \log Y\bigr)_{ij}, & p = 0.
+  \end{cases}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equiv}]
+The implication \textup{(i)} $\Rightarrow$ \textup{(ii)} is immediate since $M_p(1; X, Y) = X$ and $t \le 1$.
+
+For \textup{(ii)} $\Rightarrow$ \textup{(iii)}, fix arbitrary $Z, Y \in \PP_n$.
+If $p \neq 0$, then $Z^p \in \PP_n$ is strictly positive definite, so there exists $t_0 \in (0, 1)$ such that $W(t) := t^{-1}(Z^p - (1 - t) Y^p) \in \PP_n$ for all $t \in [t_0, 1]$.
+Set $X(t) := W(t)^{1/p} \in \PP_n$; then $t X(t)^p + (1 - t) Y^p = Z^p$, so $M_p(t; X(t), Y) = Z$.
+If $p = 0$, set $X(t) := \exp\bigl(t^{-1}(\log Z - (1 - t)\log Y)\bigr) \in \PP_n$ for all $t \in (0, 1]$, which likewise satisfies $M_0(t; X(t), Y) = Z$.
+Write $h := 1 - t > 0$ as $t \to 1^-$.
+For $p \neq 0$, $W(1 - h) = Z^p + \frac{h}{1 - h}(Z^p - Y^p) = Z^p + h(Z^p - Y^p) + O(h^2)$, so by Fr\'echet differentiability of $w \mapsto w^{1/p}$ on $\PP_n$,
+\[
+  X(1 - h) = Z + h \Delta_p(Z, Y) + O(h^2).
+\]
+The same expansion holds for $p = 0$ by Fr\'echet differentiability of $\exp$.
+By weighted in-betweenness~\textup{(ii)} applied to $(X(1 - h), Y)$ at weight $1 - h$,
+\[
+  \|Z - Y\|_q = \|Y - M_p(1 - h; X(1 - h), Y)\|_q \le \|Y - X(1 - h)\|_q = \bigl\|(Z - Y) + h \Delta_p(Z, Y) + O(h^2)\bigr\|_q.
+\]
+Using the triangle inequality to peel off the $O(h^2)$ remainder, subtracting $\|Z - Y\|_q$, dividing by $h > 0$, and letting $h \to 0^+$ yields $\widetilde{g}_{p, q}(Z, Y) = D^+_{Z - Y}\|\cdot\|_q(\Delta_p(Z, Y)) \ge 0$.
+
+For \textup{(iii)} $\Rightarrow$ \textup{(i)}, fix $X, Y \in \PP_n$ and define $\phi(t) := \|Y - M_p(t; X, Y)\|_q$ on $[0, 1]$.
+Since $t \mapsto M_p(t; X, Y)$ is $C^1$ on $[0, 1]$ with values in $\PP_n$ and $\|\cdot\|_q$ is convex and globally Lipschitz, $\phi$ is continuous on $[0, 1]$ and admits a right derivative $\phi'_+(t)$ at every $t \in (0, 1)$.
+Setting $Z_t := M_p(t; X, Y) \in \PP_n$, for $p \neq 0$ we have $Z_t^p = t X^p + (1 - t) Y^p$, whence the exact path-reparametrization identity
+\[
+  X^p - Y^p = \frac{1}{t}\bigl(Z_t^p - Y^p\bigr)
+\]
+holds for all $t \in (0, 1]$; when $p = 0$, we likewise have $\log X - \log Y = t^{-1}(\log Z_t - \log Y)$.
+Consequently, $\frac{d}{dt} M_p(t; X, Y) = t^{-1} \Delta_p(Z_t, Y)$ for every $t \in (0, 1]$.
+By the chain rule for right directional derivatives of convex Lipschitz functions,
+\[
+  \phi'_+(t) = D^+_{Z_t - Y}\|\cdot\|_q\left(\frac{1}{t} \Delta_p(Z_t, Y)\right) = \frac{1}{t}\,\widetilde{g}_{p, q}(Z_t, Y) \ge 0 \qquad \forall\, t \in (0, 1),
+\]
+using positive homogeneity of $D^+_H \|\cdot\|_q(\cdot)$ and hypothesis~\textup{(iii)}.
+A continuous function on $[0, 1]$ whose right derivative is nonnegative at every point of $(0, 1)$ is nondecreasing on $[0, 1]$ (for any $\varepsilon > 0$, the continuous function $\phi(t) + \varepsilon t$ cannot attain a local maximum on $[a, b)$ at a point where its right derivative is strictly positive, so $\phi(b) + \varepsilon b \ge \phi(a) + \varepsilon a$, and letting $\varepsilon \to 0^+$ gives $\phi(b) \ge \phi(a)$).
+\end{proof}
+
+\begin{remark}[Dimension lifting]\label{rem:lifting}
+If $Z, Y \in \PP_2$ satisfy $\widetilde{g}_{p, q}(Z, Y) < 0$ (or $\|Y - M_p(t; X, Y)\|_q > \|Y - X\|_q$), then for every $n \ge 2$ the block-diagonal matrices $Z_n := Z \oplus I_{n - 2}$ and $Y_n := Y \oplus I_{n - 2}$ lie in $\PP_n$ and satisfy $M_p(t; X \oplus I_{n - 2}, Y \oplus I_{n - 2}) = M_p(t; X, Y) \oplus I_{n - 2}$ with identical differences and identical Schatten $q$-norms.
+Hence every $2 \times 2$ counterexample lifts verbatim to every dimension $n \ge 2$.
+\end{remark}
+
+\section{Refutation of Audenaert and Kittaneh Conjecture~2 for All \texorpdfstring{$p > 2$}{p > 2}}\label{sec:conj2}
+
+For completeness and contrast with Theorem~\ref{thm:conj2}, we first record a self-contained proof of Audenaert's positive theorem for $1 \le p \le 2$.
+
+\begin{proposition}[Audenaert~\cite{Audenaert2013}]\label{prop:p12}
+For every $n \ge 1$ and every $p \in [1, 2]$, Euclidean ($q = 2$) distance monotonicity and weighted in-betweenness hold on $\PP_n$.
+\end{proposition}
+
+\begin{proof}
+Let $X, Y \in \PP_n$, $A = X^p$, $B = Y^p$, $C(t) = t A + (1 - t) B$, and $r = 1/p \in [1/2, 1]$.
+Expand
+\[
+  f(t) := \|Y - M_p(t; X, Y)\|_2^2 = \Tr\bigl(C(t)^{2 r}\bigr) - 2 \Tr\bigl(Y C(t)^r\bigr) + \Tr(Y^2).
+\]
+Since $2 r = 2/p \in [1, 2]$, the scalar function $x \mapsto x^{2r}$ is convex on $[0, \infty)$, so $t \mapsto \Tr(C(t)^{2r})$ is convex on $[0, 1]$ by Peierls's trace convexity.
+Since $r = 1/p \in [1/2, 1] \subset (0, 1]$, the function $x \mapsto x^r$ is operator concave on $[0, \infty)$ by L\"owner's theorem~\cite[Theorem~V.2.5]{Bhatia1997}, so $t \mapsto -2\Tr(Y C(t)^r)$ is convex because $Y \in \PP_n$.
+Hence $f$ is convex on $[0, 1]$.
+Since $f(0) = 0$ and $f(t) \ge 0$ for all $t \in [0, 1]$, convexity implies $f'(t) \ge f'(0) \ge 0$ for all $t \in [0, 1]$.
+\end{proof}
+
+We now prove Theorem~\ref{thm:conj2}, showing that $p = 2$ is the exact upper boundary in every dimension $n \ge 2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj2}]
+By Theorem~\ref{thm:equiv} and Remark~\ref{rem:lifting}, it suffices to exhibit for every $p > 2$ a pair $Z, Y \in \PP_2$ with $g_{p, 2}(Z, Y) < 0$.
+For $z \in (0, 1)$ and $\varepsilon \ge 0$, define
+\[
+  Z(z) := \begin{pmatrix} 1 & 0 \\ 0 & z \end{pmatrix}, \qquad
+  Y_\varepsilon(z) := u u^* + \varepsilon I_2, \qquad
+  u := \begin{pmatrix} \sqrt{1 - s^2} \\ s \end{pmatrix}, \qquad s^2 := \frac{z}{2}.
+\]
+For every fixed $z \in (0, 1)$ and $\varepsilon > 0$, we have $Z(z), Y_\varepsilon(z) \in \PP_2$.
+Moreover, as $\varepsilon \to 0^+$, $Y_\varepsilon(z) \to Y_0(z) = u u^*$ and $Y_\varepsilon(z)^p = (1 + \varepsilon)^p u u^* + \varepsilon^p (I_2 - u u^*) \to u u^* = Y_0(z)^p$ because $p > 0$.
+Since $Z(z) \in \PP_2$ is fixed, the Loewner matrix $L^{(p)}(Z(z))$ is independent of $\varepsilon$, and therefore
+\[
+  \lim_{\varepsilon \to 0^+} g_{p, 2}\bigl(Z(z), Y_\varepsilon(z)\bigr) = g_{p, 2}\bigl(Z(z), Y_0(z)\bigr).
+\]
+Using~\eqref{eq:loewner-p} and~\eqref{eq:delta-entries} with $Y_0(z)_{11} = (Y_0(z)^p)_{11} = 1 - s^2$, $Y_0(z)_{22} = (Y_0(z)^p)_{22} = s^2$, and $Y_0(z)_{12} = (Y_0(z)^p)_{12} = s\sqrt{1 - s^2}$, we compute exactly:
+\begin{align}
+  g_{p, 2}\bigl(Z(z), Y_0(z)\bigr)
+  &= \frac{1}{p}(1 - (1 - s^2))^2 + \frac{1}{p} z^{1 - p}(z - s^2)(z^p - s^2) + 2 \frac{1 - z}{1 - z^p} s^2(1 - s^2) \nonumber \\
+  &= \frac{z^2}{4 p} + \frac{1}{p} z^{1 - p} \left(\frac{z}{2}\right)\left(z^p - \frac{z}{2}\right) + \frac{1 - z}{1 - z^p} z \left(1 - \frac{z}{2}\right) \nonumber \\
+  &= -\frac{1}{4 p}\, z^{3 - p} + z\left(\frac{1 - z}{1 - z^p}\left(1 - \frac{z}{2}\right) + \frac{1}{2 p} + \frac{z}{4 p}\right). \label{eq:thm2-exact}
+\end{align}
+Because $p > 2$, we have $3 - p < 1$, so $z^{3 - p} / z = z^{2 - p} \to +\infty$ as $z \to 0^+$.
+Meanwhile, the coefficient of $z$ in~\eqref{eq:thm2-exact} converges to $1 + \frac{1}{2p}$ as $z \to 0^+$.
+Hence there exists $z_0 \in (0, 1)$ such that $g_{p, 2}(Z(z_0), Y_0(z_0)) < 0$, and by continuity in $\varepsilon$ there exists $\varepsilon_0 > 0$ such that $g_{p, 2}(Z(z_0), Y_{\varepsilon_0}(z_0)) < 0$ with $Z(z_0), Y_{\varepsilon_0}(z_0) \in \PP_2$.
+This refutes both distance monotonicity and weighted in-betweenness for every $p > 2$ in every dimension $n \ge 2$.
+\end{proof}
+
+\section{Schatten-\texorpdfstring{$q$}{q} Rigidity for All \texorpdfstring{$p > 1$}{p > 1} and \texorpdfstring{$q \neq 2$}{q != 2}}\label{sec:rigidity}
+
+We now prove Theorem~\ref{thm:rigidity}, showing that the Loewner-diagonal singularity $L^{(p)}_{22}(Z) = \frac{1}{p} z^{1 - p} \to +\infty$ ($p > 1$, $z \to 0^+$) destroys Schatten-$q$ monotonicity for every $q \neq 2$ and every $p > 1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity}]
+Fix $p > 1$ and $q \in [1, \infty] \setminus \{2\}$.
+By Theorem~\ref{thm:equiv} and Remark~\ref{rem:lifting}, it suffices to produce $Z, Y \in \PP_2$ at which $\|\cdot\|_q$ is differentiable at $Z - Y$ and $g_{p, q}(Z, Y) < 0$.
+
+For parameters $y > 0$, $\phi \in (0, \pi/4)$, $\varepsilon \ge 0$, and $z \in (0, 1)$, set $c = \cos\phi$, $s = \sin\phi$, $u_\phi = (c, s)^T$,
+\[
+  Z(z) := \begin{pmatrix} 1 & 0 \\ 0 & z \end{pmatrix}, \qquad
+  Y_\varepsilon := y u_\phi u_\phi^* + \varepsilon I_2, \qquad
+  Z_0 := \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}.
+\]
+Let $M_0 := Z_0 - Y_0 = \begin{pmatrix} 1 - y c^2 & -y c s \\ -y c s & -y s^2 \end{pmatrix}$.
+Its trace and determinant are $\Tr(M_0) = 1 - y$ and $\det(M_0) = -y s^2 < 0$, so its eigenvalues satisfy
+\[
+  \lambda_1 = \frac{(1 - y) + \sqrt{(1 - y)^2 + 4 y s^2}}{2} > 0 > \frac{(1 - y) - \sqrt{(1 - y)^2 + 4 y s^2}}{2} = \lambda_2.
+\]
+Whenever $y \neq 1$, we have $\lambda_1 + \lambda_2 = 1 - y \neq 0$, hence $\lambda_1 \neq |\lambda_2|$ and both eigenvalues of $M_0$ are nonzero and distinct in modulus.
+Consequently, for $y \neq 1$, the map $H \mapsto \|H\|_q$ is smooth in a neighborhood of $M_0$ for every $q \in [1, \infty]$ (including $q = 1$ and $q = \infty$), with gradient matrix $G_q(H)$ continuous at $M_0$.
+In terms of the spectral projectors $P_1 = (M_0 - \lambda_2 I_2)/(\lambda_1 - \lambda_2)$ and $P_2 = (\lambda_1 I_2 - M_0)/(\lambda_1 - \lambda_2)$, the $(2, 2)$-entry of $G_q(M_0)$ for $1 \le q < \infty$ is
+\begin{equation}\label{eq:Gq22-exact}
+  \bigl(G_q(M_0)\bigr)_{22}
+  = \frac{\lambda_1^{q - 1}\bigl((M_0)_{22} - \lambda_2\bigr) - |\lambda_2|^{q - 1}\bigl(\lambda_1 - (M_0)_{22}\bigr)}{\lambda_1 - \lambda_2},
+\end{equation}
+using $P_{1,22} = ((M_0)_{22} - \lambda_2)/(\lambda_1 - \lambda_2) > 0$ and $P_{2,22} = (\lambda_1 - (M_0)_{22})/(\lambda_1 - \lambda_2) > 0$.
+We claim that for every $q \in [1, \infty] \setminus \{2\}$, there exist $y \in (0, \infty) \setminus \{1\}$ and $\phi \in (0, \pi/4)$ such that $(G_q(M_0))_{22} > 0$.
+
+\emph{Case 1: $q = \infty$.}
+Choose $y = 1/2$ and any $\phi \in (0, \pi/4)$.
+Then $\lambda_1 + \lambda_2 = 1/2 > 0$, so $\lambda_1 > |\lambda_2| > 0$.
+Hence $G_\infty(M_0) = P_1$, and $(G_\infty(M_0))_{22} = P_{1,22} = ((M_0)_{22} - \lambda_2)/(\lambda_1 - \lambda_2) > 0$.
+
+\emph{Case 2: $2 < q < \infty$.}
+Choose $y = 1/2$ and let $s = \sin\phi \to 0^+$.
+Then $\lambda_1 = \frac{1}{2} + O(s^2)$ and
+\[
+  |\lambda_2| = \frac{2 y s^2}{(1 - y) + \sqrt{(1 - y)^2 + 4 y s^2}} = \frac{s^2}{\frac{1}{2} + \sqrt{\frac{1}{4} + 2 s^2}} = s^2 + O(s^4).
+\]
+Since $(M_0)_{22} = -\frac{1}{2} s^2$, we obtain $(M_0)_{22} - \lambda_2 = |\lambda_2| - \frac{1}{2} s^2 = \frac{1}{2} s^2 + O(s^4)$ and $\lambda_1 - (M_0)_{22} = \frac{1}{2} + O(s^2)$.
+The ratio of the positive term to the negative term in the numerator of~\eqref{eq:Gq22-exact} therefore satisfies
+\[
+  \frac{\lambda_1^{q - 1}\bigl((M_0)_{22} - \lambda_2\bigr)}{|\lambda_2|^{q - 1}\bigl(\lambda_1 - (M_0)_{22}\bigr)}
+  = \frac{\bigl(\frac{1}{2}\bigr)^{q - 1} \cdot \frac{1}{2} s^2}{(s^2)^{q - 1} \cdot \frac{1}{2}}\bigl(1 + O(s^2)\bigr)
+  = 2^{1 - q}\, s^{4 - 2 q}\bigl(1 + O(s^2)\bigr) \longrightarrow +\infty \qquad (s \to 0^+)
+\]
+because $4 - 2 q < 0$.
+Thus $(G_q(M_0))_{22} > 0$ for all sufficiently small $\phi > 0$.
+
+\emph{Case 3: $1 \le q < 2$.}
+Choose $y = 2$ and let $s = \sin\phi \to 0^+$.
+Then $\Tr(M_0) = -1$ and $\det(M_0) = -2 s^2$, so $|\lambda_2| = 1 + O(s^2)$ and
+\[
+  \lambda_1 = \frac{4 s^2}{1 + \sqrt{1 + 8 s^2}} = 2 s^2 + O(s^4).
+\]
+Since $(M_0)_{22} = -2 s^2$, we have $(M_0)_{22} - \lambda_2 = 1 + O(s^2)$ and $\lambda_1 - (M_0)_{22} = 4 s^2 + O(s^4)$.
+The ratio of the positive term to the negative term in~\eqref{eq:Gq22-exact} satisfies
+\[
+  \frac{\lambda_1^{q - 1}\bigl((M_0)_{22} - \lambda_2\bigr)}{|\lambda_2|^{q - 1}\bigl(\lambda_1 - (M_0)_{22}\bigr)}
+  = \frac{(2 s^2)^{q - 1} \cdot 1}{1^{q - 1} \cdot 4 s^2}\bigl(1 + O(s^2)\bigr)
+  = 2^{q - 3}\, s^{2 q - 4}\bigl(1 + O(s^2)\bigr) \longrightarrow +\infty \qquad (s \to 0^+)
+\]
+because $2 q - 4 < 0$.
+Thus $(G_q(M_0))_{22} > 0$ for all sufficiently small $\phi > 0$, proving the claim in all three cases.
+
+Now fix such a pair $(y, \phi)$ with $(G_q(M_0))_{22} > 0$.
+By continuity of $G_q$ at $M_0$ and of $(Y_\varepsilon^p)_{22}$ at $\varepsilon = 0$, since $(Y_0^p)_{22} = y^p s^2 > 0$, there exists $\varepsilon > 0$ sufficiently small such that $Y_\varepsilon \in \PP_2$, $(Y_\varepsilon^p)_{22} > 0$, and $(G_q(Z_0 - Y_\varepsilon))_{22} > 0$, with $Z_0 - Y_\varepsilon$ still having nonzero eigenvalues of distinct moduli.
+Finally, let $z \to 0^+$ with $Y_\varepsilon$ held fixed.
+Then $Z(z) - Y_\varepsilon \to Z_0 - Y_\varepsilon$, so $G_q(Z(z) - Y_\varepsilon) \to G_q(Z_0 - Y_\varepsilon)$ entrywise, while in~\eqref{eq:loewner-p} we have $L^{(p)}_{11}(Z(z)) = 1/p = O(1)$, $L^{(p)}_{12}(Z(z)) = (1 - z)/(1 - z^p) \to 1 = O(1)$, and $L^{(p)}_{22}(Z(z)) = \frac{1}{p} z^{1 - p} \to +\infty$ because $p > 1$.
+Therefore
+\[
+  g_{p, q}\bigl(Z(z), Y_\varepsilon\bigr)
+  = -\frac{1}{p}\, z^{1 - p}\, (Y_\varepsilon^p)_{22}\, \bigl(G_q(Z_0 - Y_\varepsilon)\bigr)_{22} + o\bigl(z^{1 - p}\bigr)
+  \longrightarrow -\infty \qquad (z \to 0^+),
+\]
+so $g_{p, q}(Z(z), Y_\varepsilon) < 0$ for all sufficiently small $z > 0$.
+\end{proof}
+
+\section{Exact Lower Critical Exponent \texorpdfstring{$p_*$}{p*} and Complete \texorpdfstring{$2 \times 2$}{2x2} Classification}\label{sec:lower}
+
+We now turn to the regime $p < 1$ and prove Theorem~\ref{thm:lower}.
+We first establish the analytic properties of the rank-one functional $Q(\alpha, y; p)$ in~\eqref{eq:Q-def}.
+
+\begin{lemma}[Structure and Uniqueness of $p_*$]\label{lem:pstar}
+For $p \in (0, 1/2)$, consider $Q(\alpha, y; p) = (1 - \alpha y)(1 - \alpha y^p) + 2 p \alpha(1 - \alpha) y^{p + 1}$ on $[0, 1] \times (0, \infty)$.
+\begin{enumerate}
+  \item[\textup{(a)}] $Q(\alpha, y; p) \ge 0$ (with equality if and only if $(\alpha, y) = (1, 1)$) whenever $y \le 1$, or $\alpha \in \{0, 1\}$, or $\alpha y \le 1$.
+  \item[\textup{(b)}] On the domain $\Omega := \{(\alpha, y) \in (0, 1) \times (1, \infty) : \alpha y > 1\}$, the partial derivative satisfies
+  \[
+    \frac{\partial Q}{\partial p}(\alpha, y; p) = \alpha(\alpha y - 1) y^p \log y + 2 \alpha(1 - \alpha) y^{p + 1}(1 + p \log y) > 0.
+  \]
+  \item[\textup{(c)}] For fixed $p \in (0, 1/2)$ and $y > 1$, let $h_p(y) := y^{\frac{1 - p}{2}} + y^{-\frac{1 - p}{2}} - 2 p y^{\frac{1 + p}{2}}$ and $\alpha^*(y; p) := \frac{y + y^p - 2 p y^{p + 1}}{2(1 - 2 p) y^{p + 1}}$.
+  Then $\min_{\alpha \in [0, 1]} Q(\alpha, y; p) < 0$ if and only if $0 < \alpha^*(y; p) < 1$ and $h_p(y) > 2\sqrt{1 - 2 p}$.
+  Moreover, $\alpha^*(y; p) \le 0$ for all $y \ge p^{-1/p}$, and $h_p$ admits at most one local maximum $y_{\mathrm{hi}}(p)$ on $(1, \infty)$, which must lie in $(y_{\mathrm{peak}}(p), \infty)$ where $y_{\mathrm{peak}}(p) := p^{-1/(1 - p)}$.
+  \item[\textup{(d)}] There exists a unique $p_* \in (0, 1/2)$ such that $\inf_{\alpha \in [0, 1],\, y > 0} Q(\alpha, y; p) \ge 0$ if and only if $p \in [p_*, 1/2)$, and $(p_*, y_*)$ with $y_* = y_{\mathrm{hi}}(p_*)$ is the unique solution of~\eqref{eq:pstar-1} and~\eqref{eq:pstar-2} in $(0, 1/2) \times (1, \infty)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(a)} If $y \le 1$ and $\alpha \in [0, 1]$, then $\alpha y \le 1$ and $\alpha y^p \le 1$, so both terms of $Q(\alpha, y; p)$ are nonnegative; for $y < 1$ we have $(1 - \alpha y)(1 - \alpha y^p) > 0$, while at $y = 1$ we have $Q(\alpha, 1; p) = (1 - \alpha)^2 + 2 p \alpha(1 - \alpha) \ge 0$ with equality if and only if $\alpha = 1$.
+At $\alpha = 0$, $Q(0, y; p) = 1 > 0$; at $\alpha = 1$, $Q(1, y; p) = (1 - y)(1 - y^p) \ge 0$, with equality if and only if $y = 1$.
+If $y > 1$, $\alpha \in (0, 1)$, and $\alpha y \le 1$, then $\alpha y^p < \alpha y \le 1$, so $(1 - \alpha y)(1 - \alpha y^p) \ge 0$ and $2 p \alpha(1 - \alpha) y^{p + 1} > 0$, giving $Q(\alpha, y; p) > 0$.
+
+\textup{(b)} Differentiating~\eqref{eq:Q-def} with respect to $p$ at fixed $(\alpha, y) \in \Omega$ gives
+\[
+  \frac{\partial Q}{\partial p}(\alpha, y; p) = -(1 - \alpha y)\alpha y^p \log y + 2 \alpha(1 - \alpha) y^{p + 1}(1 + p \log y),
+\]
+and both summands are strictly positive because $\alpha y - 1 > 0$, $\log y > 0$, and $\alpha \in (0, 1)$.
+
+\textup{(c)} Rewriting $Q$ as a quadratic in $\alpha$,
+\[
+  Q(\alpha, y; p) = (1 - 2 p) y^{p + 1} \alpha^2 - \bigl(y + y^p - 2 p y^{p + 1}\bigr) \alpha + 1.
+\]
+Since $1 - 2 p > 0$, its leading coefficient is strictly positive and its unconstrained minimizer is $\alpha^*(y; p)$.
+If $\alpha^*(y; p) \le 0$ or $\alpha^*(y; p) \ge 1$, then the minimum over $\alpha \in [0, 1]$ is attained at an endpoint $\alpha \in \{0, 1\}$, where $Q \ge 0$ by~\textup{(a)}.
+If $0 < \alpha^*(y; p) < 1$, completing the square yields the exact algebraic identity (formalized in Lean~4 as \texttt{rank1\_discriminant\_identity})
+\[
+  4(1 - 2 p) y^{p + 1}\, Q\bigl(\alpha^*(y; p), y; p\bigr) = 4(1 - 2 p) y^{p + 1} - \bigl(y + y^p - 2 p y^{p + 1}\bigr)^2.
+\]
+Dividing by $y^{p + 1} > 0$ and noting that $y + y^p - 2 p y^{p + 1} > 0$ (because $\alpha^* > 0$), we obtain $Q(\alpha^*, y; p) < 0$ if and only if
+\[
+  h_p(y) = \frac{y + y^p - 2 p y^{p + 1}}{y^{(p + 1)/2}} > 2\sqrt{1 - 2 p}.
+\]
+For $y \ge p^{-1/p}$ we have $p y^p \ge 1$ and $y > 1 \implies y^p < y$, hence $2 p y^{p + 1} \ge 2 y > y + y^p$, so $\alpha^*(y; p) < 0$.
+Next, differentiate $h_p(y)$:
+\[
+  h_p'(y) = \frac{1}{2} y^{\frac{p - 1}{2}} \Bigl[(1 - p)\bigl(y^{-p} - y^{-1}\bigr) - 2 p (1 + p)\Bigr].
+\]
+Set $\psi(y) := y^{-p} - y^{-1}$ on $[1, \infty)$.
+Then $\psi'(y) = y^{-p - 1}(y^{p - 1} - p)$ vanishes uniquely at $y_{\mathrm{peak}}(p) = p^{-1/(1 - p)} > 1$, is strictly positive on $[1, y_{\mathrm{peak}}(p))$, and is strictly negative on $(y_{\mathrm{peak}}(p), \infty)$, with $\psi(1) = \lim_{y \to \infty} \psi(y) = 0$.
+Therefore $h_p'(y)$ changes sign from positive to negative at most once on $(1, \infty)$, at a unique point $y_{\mathrm{hi}}(p) > y_{\mathrm{peak}}(p)$, which is thus the unique possible local maximum of $h_p$ on $(1, \infty)$.
+
+\textup{(d)} At $p = 1/2$, direct expansion gives $Q(\alpha, y; 1/2) = (1 - \alpha) + \alpha(\sqrt{y} - 1)(y - 1) \ge 0$ for all $\alpha \in [0, 1]$ and $y > 0$.
+On the other hand, at $(\alpha, y) = (1/2, 4)$ we have $\lim_{p \to 0^+} Q(1/2, 4; p) = (1 - 2)(1 - 1/2) = -1/2 < 0$.
+Consider the set $S := \{p \in (0, 1/2) : \inf_{\alpha \in [0, 1],\, y > 0} Q(\alpha, y; p) \ge 0\}$.
+By~\textup{(a)} and~\textup{(b)}, if $p_1 \in S$ and $p_2 \in (p_1, 1/2)$, then $Q(\alpha, y; p_2) > Q(\alpha, y; p_1) \ge 0$ on $\Omega$ and $Q \ge 0$ outside $\Omega$, so $p_2 \in S$.
+Moreover, for any $p \in (0, 1/2)$, at the endpoints $y_{\mathrm{entry}}$ (where $\alpha^* = 1$) and $y_{\mathrm{exit}}$ (where $\alpha^* = 0$) of the open interval $\{y > 1 : 0 < \alpha^*(y; p) < 1\}$, we have $Q(\alpha^*, y; p) = Q(1, y) > 0$ and $Q(\alpha^*, y; p) = Q(0, y) = 1 > 0$, respectively, so $h_p < 2\sqrt{1 - 2 p}$ at both endpoints.
+Hence $\inf_{\alpha, y} Q(\alpha, y; p) \le 0$ can occur only at the unique interior local maximum $y_{\mathrm{hi}}(p) > y_{\mathrm{peak}}(p)$ where $h_p'(y_{\mathrm{hi}}(p)) = 0$.
+Defining $p_* := \inf S \in (0, 1/2)$, continuity and strict monotonicity in~\textup{(b)} imply that $p_*$ is the unique root of $h_p(y_{\mathrm{hi}}(p)) = 2\sqrt{1 - 2 p}$, i.e., $(p_*, y_*)$ uniquely solves~\eqref{eq:pstar-1} and~\eqref{eq:pstar-2} on $(0, 1/2) \times (1, \infty)$ with $y_* > y_{\mathrm{peak}}(p_*)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+\emph{Certification of the $p_*$ enclosure.}
+Set $p_- := 18023710934283062873 / 10^{20}$ and $p_+ := 18023710934283062874 / 10^{20}$.
+At $y_0 := 2533925273246700398 / 10^{17} > 1$ and $\alpha_0 := 1856377095522251188 / 10^{19} \in (0, 1)$, we have $\alpha_0 y_0 > 1$ and rigorous 256-bit FLINT-Arb evaluation (\texttt{verify/verify\_zero\_float.py}) certifies $Q(\alpha_0, y_0; p_-) < 0$, which proves $p_* > p_-$ by Lemma~\ref{lem:pstar}(b),(d).
+For the upper bound $p_* < p_+$, FLINT-Arb certifies $p_+ \cdot 14000^{p_+} > 1$ (so $\alpha^*(y; p_+) < 0$ for all $y \ge 14000$), encloses the unique root $y_{\mathrm{hi}}(p_+)$ of~\eqref{eq:pstar-2} on $(y_{\mathrm{peak}}(p_+), \infty)$ by 95 steps of exact rational bisection starting from $[25, 26]$ (certifying $25 > y_{\mathrm{peak}}(p_+)$, $\psi(y_{\mathrm{hi}}^-) > \frac{2 p_+(1 + p_+)}{1 - p_+}$, and $\psi(y_{\mathrm{hi}}^+) < \frac{2 p_+(1 + p_+)}{1 - p_+}$), and certifies over the entire interval $y_{\mathrm{box}} = [y_{\mathrm{hi}}^-, y_{\mathrm{hi}}^+]$ that
+\[
+  h_{p_+}(y_{\mathrm{box}}) - 2\sqrt{1 - 2 p_+} < -2.49 \times 10^{-20} < 0.
+\]
+By Lemma~\ref{lem:pstar}(c),(d), this proves $\inf_{\alpha \in [0, 1],\, y > 0} Q(\alpha, y; p_+) > 0$ and hence $p_* \in (p_-, p_+)$.
+
+\smallskip
+\emph{Proof of~\textup{(a)}: All-$n$ failure for $p \in (0, p_*)$ ($q = 2$) and for all $p \le 0$ (all $q \in [1, \infty]$).}
+First let $p \in (0, p_*)$.
+By Lemma~\ref{lem:pstar}(d), there exist $y > 1$ and $\alpha \in (0, 1)$ with $Q(\alpha, y; p) < 0$.
+Set $u = (\sqrt{\alpha}, \sqrt{1 - \alpha})^T$, $Z(z) = \diag(1, z)$, and $Y_\varepsilon = y u u^* + \varepsilon I_2$.
+Because $p \in (0, 1)$, as $z \to 0^+$ we have $L^{(p)}_{11}(Z(z)) = 1/p$, $L^{(p)}_{22}(Z(z)) = \frac{1}{p} z^{1 - p} \to 0$, and $L^{(p)}_{12}(Z(z)) = (1 - z)/(1 - z^p) \to 1$.
+Taking $\varepsilon \to 0^+$ and $z \to 0^+$ therefore gives
+\[
+  \lim_{z \to 0^+} \lim_{\varepsilon \to 0^+} g_{p, 2}\bigl(Z(z), Y_\varepsilon\bigr)
+  = \frac{1}{p}(1 - \alpha y)(1 - \alpha y^p) + 2 \alpha(1 - \alpha) y^{p + 1}
+  = \frac{1}{p} Q(\alpha, y; p) < 0.
+\]
+Hence $g_{p, 2}(Z(z), Y_\varepsilon) < 0$ for sufficiently small $z, \varepsilon > 0$, refuting Euclidean monotonicity for all $p \in (0, p_*)$ in every dimension $n \ge 2$ by Theorem~\ref{thm:equiv} and Remark~\ref{rem:lifting}.
+
+Next let $p \le 0$ and let $q \in [1, \infty]$ be arbitrary.
+Fix $c = 12/13$, $s = 5/13$ (so $c^2 + s^2 = 1$ and $4 c^2 - 3 = 69/169 > 0$), orthogonal unit vectors $u_1 = (c, s)^T$ and $u_2 = (-s, c)^T$, and $y_1 = 2$.
+For $z \in (0, 1)$ and $\varepsilon \in (0, 1)$, set
+\[
+  Z(z) := \begin{pmatrix} 1 & 0 \\ 0 & z \end{pmatrix}, \qquad
+  Y_\varepsilon := y_1 u_1 u_1^* + \varepsilon u_2 u_2^* \in \PP_2.
+\]
+Let $M(z) := Z(z) - y_1 u_1 u_1^*$.
+Since $\Tr(M(z)) = 1 + z - 2 = z - 1 < 0$ and $\det(M(z)) = z - 2(c^2 z + s^2) < 0$ for small $z$, $M(z)$ has eigenvalues $\lambda_+(z) > 0 > \lambda_-(z)$ with $|\lambda_-(z)| > \lambda_+(z)$ (indeed $|\lambda_-(z)| - \lambda_+(z) = -\Tr(M(z)) = 1 - z > 0$), so $\|\cdot\|_q$ is differentiable at $M(z)$ for every $q \in [1, \infty]$.
+Write the limit matrix $M_0 := \diag(1, 0) - 2 u_1 u_1^*$, whose eigenvalues satisfy $\lambda_+ \in (0, 1)$ and $|\lambda_-| = 1 + \lambda_+ > 1 > \lambda_+$.
+As $z \to 0^+$, the eigenvectors of $M(z)$ converge to those of $M_0$, while for $p < 0$ we have $Y_\varepsilon^p = \varepsilon^p u_2 u_2^* + y_1^p u_1 u_1^*$ with $\varepsilon^p \to +\infty$, and for $p = 0$ we have $-\log Y_\varepsilon = (-\log \varepsilon) u_2 u_2^* - (\log y_1) u_1 u_1^*$ with $-\log \varepsilon \to +\infty$.
+Define the positive scalar $\Lambda_p(\varepsilon) := \varepsilon^p$ ($p < 0$) or $-\log \varepsilon$ ($p = 0$), and the positive entrywise Loewner matrix $W^{(p)}(z) := -L^{(p)}(Z(z))$ ($p < 0$) or $L^{(0)}(Z(z))$ ($p = 0$).
+In both cases ($p < 0$ and $p = 0$), for fixed $z \in (0, 1)$,
+\[
+  \lim_{\varepsilon \to 0^+} \frac{g_{p, q}(Z(z), Y_\varepsilon)}{\Lambda_p(\varepsilon)}
+  = \Tr\Bigl(G_q(M(z))\, \bigl(W^{(p)}(z) \circ (u_2 u_2^*)\bigr)\Bigr).
+\]
+Crucially, as $z \to 0^+$:
+\begin{itemize}
+  \item For $p < 0$: $W^{(p)}_{11}(z) = 1/(-p) > 0$, while $W^{(p)}_{22}(z) = z^{1 - p}/(-p) \to 0$ and $W^{(p)}_{12}(z) = (1 - z)/(z^p - 1) \to 0$.
+  \item For $p = 0$: $W^{(0)}_{11}(z) = 1 > 0$, while $W^{(0)}_{22}(z) = z \to 0$ and $W^{(0)}_{12}(z) = (1 - z)/(-\log z) \to 0$.
+\end{itemize}
+Therefore, as $z \to 0^+$, the matrix $W^{(p)}(z) \circ (u_2 u_2^*)$ converges to $W^{(p)}_{11} s^2 e_1 e_1^*$.
+Hence
+\begin{equation}\label{eq:p-le-0-limit}
+  \lim_{z \to 0^+} \lim_{\varepsilon \to 0^+} \frac{g_{p, q}(Z(z), Y_\varepsilon)}{\Lambda_p(\varepsilon)}
+  = W^{(p)}_{11}\, s^2\, \bigl(G_q(M_0)\bigr)_{11}.
+\end{equation}
+We verify directly that $(G_q(M_0))_{11} < 0$ for every $q \in [1, \infty]$.
+Indeed, $(M_0)_{11} = 1 - 2 c^2 = -119/169 < 0$, while $(M_0)_{22} = -2 s^2 < 0$ and $\lambda_+ > 0 > \lambda_-$ with $|\lambda_-| = 1 + \lambda_+ > \lambda_+$.
+Since $M_0 = \lambda_+ v_+ v_+^* + \lambda_- v_- v_-^*$, the spectral weights satisfy
+\[
+  (v_+)_{1}^2 = \frac{(M_0)_{11} - \lambda_-}{\lambda_+ - \lambda_-}, \qquad
+  (v_-)_{1}^2 = \frac{\lambda_+ - (M_0)_{11}}{\lambda_+ - \lambda_-},
+\]
+and therefore
+\[
+  (v_-)_{1}^2 - (v_+)_{1}^2 = \frac{\lambda_+ + \lambda_- - 2(M_0)_{11}}{\lambda_+ - \lambda_-} = \frac{-1 - 2(1 - 2 c^2)}{\lambda_+ - \lambda_-} = \frac{4 c^2 - 3}{\lambda_+ - \lambda_-} = \frac{69}{169(\lambda_+ - \lambda_-)} > 0,
+\]
+so $(v_-)_{1}^2 > (v_+)_{1}^2 > 0$.
+Since $|\lambda_-| > \lambda_+ > 0$ implies $|\lambda_-|^{q - 1} \ge \lambda_+^{q - 1}$ for every $q \in [1, \infty)$, we obtain
+\[
+  \bigl(G_q(M_0)\bigr)_{11} = \lambda_+^{q - 1} (v_+)_{1}^2 - |\lambda_-|^{q - 1} (v_-)_{1}^2 \le |\lambda_-|^{q - 1}\bigl((v_+)_{1}^2 - (v_-)_{1}^2\bigr) < 0
+\]
+for every $1 \le q < \infty$, and for $q = \infty$, $(G_\infty(M_0))_{11} = -(v_-)_{1}^2 < 0$.
+Thus~\eqref{eq:p-le-0-limit} is strictly negative for every $p \le 0$ and every $q \in [1, \infty]$, completing the proof of~\textup{(a)}.
+
+\smallskip
+\emph{Proof of~\textup{(b)}: All-dimension rank-one characterization.}
+Necessity of $p \in [p_*, 2]$ follows from Theorem~\ref{thm:conj2} and part~\textup{(a)}.
+For sufficiency, $p \in [1, 2]$ is covered by Proposition~\ref{prop:p12}.
+Now let $p \in [p_*, 1)$ and set $r := 1/p \in (1, r_*]$.
+For $Z_0 = e_1 e_1^*$ and arbitrary $Y = B^r \in \overline{\PP}_n$ ($B \in \overline{\PP}_n$), the Loewner entries of $L^{(p)}(Z_0)$ are $L^{(p)}_{11} = r$, $L^{(p)}_{1j} = L^{(p)}_{j1} = 1$ ($j \ge 2$), and $L^{(p)}_{jk} = 0$ ($j, k \ge 2$).
+Therefore
+\begin{align*}
+  g_{p, 2}(e_1 e_1^*, B^r)
+  &= r(1 - B_{11})(1 - (B^r)_{11}) + 2 \sum_{j = 2}^n B_{1j} (B^r)_{j1} \\
+  &= r(1 - B_{11})(1 - (B^r)_{11}) + 2\bigl((B^{r + 1})_{11} - B_{11}(B^r)_{11}\bigr).
+\end{align*}
+Let $B = \sum_{k = 1}^n b_k u_k u_k^*$ be the spectral decomposition of $B$ ($b_k \ge 0$), and define the discrete probability measure $\mu := \sum_{k = 1}^n |\langle e_1, u_k \rangle|^2 \delta_{b_k}$ on $[0, \infty)$ with random variable $X \sim \mu$.
+Then $B_{11} = m_1 := \EE[X]$, $(B^r)_{11} = m_r := \EE[X^r]$, and $(B^{r + 1})_{11} = \EE[X^{r + 1}]$.
+If $m_1 = 0$, then $X = 0$ almost surely and $g_{p, 2}(e_1 e_1^*, B^r) = r > 0$.
+Assume $m_1 > 0$.
+Writing $r = \frac{1}{r} \cdot 1 + \frac{r - 1}{r} \cdot (r + 1)$, H\"older's inequality yields
+\[
+  m_r = \EE\bigl[X^{1/r} \cdot X^{(r + 1)(r - 1)/r}\bigr] \le \bigl(\EE[X]\bigr)^{1/r} \bigl(\EE[X^{r + 1}]\bigr)^{(r - 1)/r} = m_1^{1/r}\bigl(\EE[X^{r + 1}]\bigr)^{(r - 1)/r},
+\]
+and hence
+\begin{equation}\label{eq:holder-moment}
+  \EE[X^{r + 1}] \ge m_r^{\frac{r}{r - 1}}\, m_1^{-\frac{1}{r - 1}}.
+\end{equation}
+Set $b := (m_r / m_1)^{\frac{1}{r - 1}} > 0$ and $\alpha := m_1 / b$.
+By Jensen's inequality for the convex function $x \mapsto x^r$ ($r > 1$), $m_r \ge m_1^r$, so $b \ge m_1$ and thus $\alpha \in (0, 1]$.
+Moreover, $m_1 = \alpha b$, $m_r = \alpha b^r$, and $m_r^{\frac{r}{r - 1}} m_1^{-\frac{1}{r - 1}} = \alpha b^{r + 1}$.
+Substituting~\eqref{eq:holder-moment} and setting $y := b^r > 0$ (so $b = y^p$) yields
+\[
+  g_{p, 2}(e_1 e_1^*, B^r) \ge r(1 - \alpha y^p)(1 - \alpha y) + 2 \alpha(1 - \alpha) y^{p + 1} = r\, Q(\alpha, y; p).
+\]
+For $p \in [p_*, 1/2]$, Lemma~\ref{lem:pstar}(d) gives $Q(\alpha, y; p) \ge 0$; for $p \in (1/2, 1)$, Lemma~\ref{lem:pstar}(a),(b) together with $Q(\alpha, y; 1/2) \ge 0$ likewise gives $Q(\alpha, y; p) \ge 0$.
+Hence $g_{p, 2}(e_1 e_1^*, B^r) \ge 0$ for all $p \in [p_*, 2]$ and all $B \in \overline{\PP}_n$.
+
+\smallskip
+\emph{Proof of~\textup{(c)}: Complete $2 \times 2$ phase diagram.}
+Necessity of $p \in [p_*, 2]$ follows from Theorem~\ref{thm:conj2} and part~\textup{(a)}, and sufficiency for $p \in [1, 2]$ is Proposition~\ref{prop:p12}.
+Let $p \in [p_*, 1)$ and $r = 1/p \in (1, r_*]$.
+By unitary invariance we may take $Z = A^r$ with $A = \diag(a_1, a_2)$ ($a_1, a_2 > 0$) and $Y = B^r$ with $B \in \PP_2$.
+In the eigenbasis of $A$, write $L_r(a_1, a_2) := (a_1^r - a_2^r)/(a_1 - a_2)$ (or $r a_1^{r - 1}$ when $a_1 = a_2$).
+Then
+\[
+  g_{p, 2}(A^r, B^r) = r a_1^{r - 1}(a_1 - B_{11})(a_1^r - (B^r)_{11}) + r a_2^{r - 1}(a_2 - B_{22})(a_2^r - (B^r)_{22}) + 2 L_r(a_1, a_2) B_{12} (B^r)_{21}.
+\]
+Because $B \in \PP_2$ is $2 \times 2$ Hermitian with eigenvalues $b_1, b_2 > 0$, we have
+\[
+  B_{12} (B^r)_{21} = (b_1 - b_2)(b_1^r - b_2^r)\, |u_{11}|^2 |u_{21}|^2 \ge 0,
+\]
+where $(u_{11}, u_{21})^T$ is a unit eigenvector of $B$ for $b_1$.
+We now split into two subintervals.
+
+\emph{Subinterval $p \in [p_*, 1/2]$ ($r \in [2, r_*]$).}
+Define the symmetric kernel
+\[
+  K_r(a_1, a_2) := L_r(a_1, a_2) - a_1^{r - 1} - a_2^{r - 1} = a_1 a_2 \frac{a_1^{r - 2} - a_2^{r - 2}}{a_1 - a_2} \ge 0 \qquad (r \ge 2).
+\]
+Substituting $L_r(a_1, a_2) = a_1^{r - 1} + a_2^{r - 1} + K_r(a_1, a_2)$ (formalized in Lean~4 as the theorem \texttt{twobytwo\_spectral\_decomp}) gives the exact decomposition
+\begin{align*}
+  g_{p, 2}(A^r, B^r)
+  &= \Bigl[r a_1^{r - 1}(a_1 - B_{11})(a_1^r - (B^r)_{11}) + 2 a_1^{r - 1} B_{12}(B^r)_{21}\Bigr] \\
+  &\quad + \Bigl[r a_2^{r - 1}(a_2 - B_{22})(a_2^r - (B^r)_{22}) + 2 a_2^{r - 1} B_{12}(B^r)_{21}\Bigr]
+  + 2 K_r(a_1, a_2) B_{12}(B^r)_{21} \\
+  &= a_1^{2 r}\, g_{p, 2}\bigl(e_1 e_1^*, (B / a_1)^r\bigr) + a_2^{2 r}\, g_{p, 2}\bigl(e_2 e_2^*, (B / a_2)^r\bigr) + 2 K_r(a_1, a_2) B_{12}(B^r)_{21}.
+\end{align*}
+The first two terms are nonnegative by part~\textup{(b)} since $p \in [p_*, 1/2]$, and the third term is nonnegative because $K_r(a_1, a_2) \ge 0$ and $B_{12}(B^r)_{21} \ge 0$.
+Hence $g_{p, 2}(A^r, B^r) \ge 0$.
+
+\emph{Subinterval $p \in [1/2, 1)$ ($r \in (1, 2]$).}
+Because $r - 1 \in (0, 1]$, the derivative $t \mapsto r t^{r - 1}$ is concave on $[0, \infty)$.
+By the Hermite and Hadamard inequality for concave functions,
+\[
+  L_r(a_1, a_2) = \frac{1}{a_1 - a_2}\int_{a_2}^{a_1} r t^{r - 1}\, dt \ge \frac{r}{2}\bigl(a_1^{r - 1} + a_2^{r - 1}\bigr).
+\]
+Since $B_{12}(B^r)_{21} \ge 0$, substituting this lower bound and using $B_{ii}(B^r)_{ii} + B_{12}(B^r)_{21} = (B^{r + 1})_{ii}$ ($i = 1, 2$) yields
+\begin{align*}
+  g_{p, 2}(A^r, B^r)
+  &\ge \sum_{i = 1}^2 r a_i^{r - 1}\Bigl[(a_i - B_{ii})(a_i^r - (B^r)_{ii}) + B_{12}(B^r)_{21}\Bigr] \\
+  &= \sum_{i = 1}^2 r a_i^{r - 1}\bigl(a_i^{r + 1} - a_i(B^r)_{ii} - a_i^r B_{ii} + (B^{r + 1})_{ii}\bigr) \\
+  &= \sum_{i = 1}^2 r a_i^{r - 1}\,\EE_{\mu_i}\bigl[(a_i - X)(a_i^r - X^r)\bigr] \ge 0,
+\end{align*}
+since $(a_i - x)(a_i^r - x^r) \ge 0$ for all $x \ge 0$.
+By Theorem~\ref{thm:equiv}, Euclidean distance monotonicity and weighted in-betweenness hold on $\PP_2$ for all $p \in [p_*, 2]$.
+\end{proof}
+
+\section{Universal \texorpdfstring{$p = 1/2$}{p = 1/2} Monotonicity and Operator-Norm Lower Obstruction}\label{sec:half-op}
+
+We now prove Theorem~\ref{thm:half-op}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:half-op}]
+\textup{(a)} Fix $n \ge 1$, a unitarily invariant norm $\|\cdot\|$ on $\CC^{n \times n}$, $X, Y \in \PP_n$, and $0 \le s \le t \le 1$ with $t > 0$.
+Let $A_t := M_{1/2}(t; X, Y)^{1/2} = t X^{1/2} + (1 - t) Y^{1/2} \in \PP_n$, $B := Y^{1/2} \in \PP_n$, and $\lambda := s / t \in [0, 1]$.
+Then $M_{1/2}(s; X, Y)^{1/2} = \lambda A_t + (1 - \lambda) B$.
+A direct algebraic expansion (formalized in Lean~4 as \texttt{Sym2.half\_master\_identity}) gives
+\begin{align}
+  M_{1/2}(s; X, Y) - Y
+  &= \bigl(\lambda A_t + (1 - \lambda) B\bigr)^2 - B^2 \nonumber \\
+  &= \lambda\bigl(A_t^2 - B^2\bigr) - \lambda(1 - \lambda)(A_t - B)^2. \label{eq:half-algebraic}
+\end{align}
+By the Birman, Koplienko, and Solomyak inequality~\cite{BirmanKoplienkoSolomyak1975} (see also~\cite[Theorem~X.1.1]{Bhatia1997}), for any positive semidefinite matrices $A_t, B \in \overline{\PP}_n$ and any unitarily invariant norm $\|\cdot\|$,
+\[
+  \bigl\|(A_t - B)^2\bigr\| = \bigl\||A_t - B|^2\bigr\| \le \bigl\|A_t^2 - B^2\bigr\|.
+\]
+Applying the triangle inequality to~\eqref{eq:half-algebraic} and substituting the Birman, Koplienko, and Solomyak bound gives
+\begin{align*}
+  \bigl\|M_{1/2}(s; X, Y) - Y\bigr\|
+  &\le \lambda\bigl\|A_t^2 - B^2\bigr\| + \lambda(1 - \lambda)\bigl\|(A_t - B)^2\bigr\| \\
+  &\le \bigl(\lambda + \lambda(1 - \lambda)\bigr)\bigl\|A_t^2 - B^2\bigr\|
+  = \bigl(1 - (1 - \lambda)^2\bigr)\bigl\|M_{1/2}(t; X, Y) - Y\bigr\|.
+\end{align*}
+Since $\lambda = s / t \in [0, 1]$ satisfies $1 - (1 - \lambda)^2 \le 1$, this proves~\eqref{eq:half-contraction}.
+
+\smallskip
+\textup{(b)} Define $\phi_{\mathrm{op}}(p) := (1 - p)\log\bigl(\frac{1 - p}{p}\bigr) - \log 2$ on $(0, 1/2)$.
+Then $\phi_{\mathrm{op}}'(p) = -\log\bigl(\frac{1 - p}{p}\bigr) - \frac{1}{p} < 0$ strictly on $(0, 1/2)$ because $(1 - p)/p > 1$.
+Since $\lim_{p \to 0^+} \phi_{\mathrm{op}}(p) = +\infty$ and $\phi_{\mathrm{op}}(1/2) = -\log 2 < 0$, $\phi_{\mathrm{op}}$ has a unique root $p_{\mathrm{op}} \in (0, 1/2)$, and $\phi_{\mathrm{op}}(p) > 0$ for all $p \in (0, p_{\mathrm{op}})$.
+Rigorous 256-bit FLINT-Arb evaluation certifies $\phi_{\mathrm{op}}(27710791881685220446 / 10^{20}) > 0$ and $\phi_{\mathrm{op}}(27710791881685220447 / 10^{20}) < 0$, yielding the enclosure in~\eqref{eq:pop-eq}.
+
+To prove failure of operator-norm monotonicity for every $p < p_{\mathrm{op}}$ in every $n \ge 2$: for $p \le 0$ this is already established by Theorem~\ref{thm:lower}(a).
+Now fix $p \in (0, p_{\mathrm{op}})$, so $((1 - p)/p)^{1 - p} > 2$, equivalently
+\[
+  \frac{y^{1 - p}}{1 + y} > 2 p \qquad \text{at } y := \frac{1 - p}{p} > 1.
+\]
+For small $\alpha \in (0, 1/2)$ and $z, \varepsilon > 0$, set $u = (\sqrt{\alpha}, \sqrt{1 - \alpha})^T$, $Z(z) = \diag(1, z)$, and $Y_\varepsilon = y u u^* + \varepsilon I_2 \in \PP_2$.
+Consider the limit $M_0(\alpha) = \diag(1, 0) - y u u^* = \begin{pmatrix} 1 - y\alpha & -y\sqrt{\alpha(1 - \alpha)} \\ -y\sqrt{\alpha(1 - \alpha)} & -y(1 - \alpha) \end{pmatrix}$.
+Because $y > 1$, $\Tr(M_0(\alpha)) = 1 - y < 0$ and $\det(M_0(\alpha)) = -y(1 - \alpha) < 0$, so the negative eigenvalue $\lambda_-(\alpha)$ is strictly larger in modulus than the positive eigenvalue $\lambda_+(\alpha)$ for all $\alpha \in (0, 1/2)$, and hence $\|\cdot\|_\infty$ is differentiable at $M_0(\alpha)$ with $G_\infty(M_0(\alpha)) = -v_-(\alpha) v_-(\alpha)^*$.
+As $\alpha \to 0^+$, expanding the eigenvector equation $(M_0(\alpha) - \lambda_-(\alpha) I_2) v_-(\alpha) = 0$ with $\lambda_-(\alpha) = -y + O(\alpha)$ gives
+\[
+  v_-(\alpha) = \begin{pmatrix} \frac{y}{1 + y}\sqrt{\alpha} + O(\alpha^{3/2}) \\[4pt] 1 + O(\alpha) \end{pmatrix}.
+\]
+In the limit $z \to 0^+$, $\varepsilon \to 0^+$ (with $p \in (0, 1)$), the tangent matrix~\eqref{eq:delta-entries} converges to
+\[
+  \Delta_p(Z_0, Y_0) = \begin{pmatrix} \frac{1 - y^p \alpha}{p} & -y^p\sqrt{\alpha(1 - \alpha)} \\[4pt] -y^p\sqrt{\alpha(1 - \alpha)} & 0 \end{pmatrix}.
+\]
+Therefore
+\begin{align*}
+  \lim_{z \to 0^+} \lim_{\varepsilon \to 0^+} g_{p, \infty}\bigl(Z(z), Y_\varepsilon\bigr)
+  &= -\bigl\langle v_-(\alpha),\, \Delta_p(Z_0, Y_0) v_-(\alpha) \bigr\rangle \\
+  &= -\left[\frac{1}{p}\left(\frac{y}{1 + y}\right)^2 - 2 \frac{y^{p + 1}}{1 + y}\right]\alpha + O(\alpha^2) \\
+  &= -\frac{y^{p + 1}}{p(1 + y)}\left(\frac{y^{1 - p}}{1 + y} - 2 p\right)\alpha + O(\alpha^2).
+\end{align*}
+Because $\frac{y^{1 - p}}{1 + y} > 2 p$, the coefficient of $\alpha$ is strictly negative.
+Choosing $\alpha > 0$ sufficiently small and then $z, \varepsilon > 0$ sufficiently small yields $g_{p, \infty}(Z(z), Y_\varepsilon) < 0$, which refutes operator-norm distance monotonicity and weighted in-betweenness for every $p \in (0, p_{\mathrm{op}})$ in every dimension $n \ge 2$ by Theorem~\ref{thm:equiv} and Remark~\ref{rem:lifting}.
+\end{proof}
+
+\begin{remark}[Direct sum-of-squares identity at $p = 1/2$]\label{rem:sos}
+In the Euclidean case $q = 2$, $p = 1/2$, Theorem~\ref{thm:equiv} also admits an elementary all-dimension sum-of-squares proof: for any $A, B \in \overline{\PP}_n$ with $H := A - B$,
+\[
+  g_{1/2, 2}(A^2, B^2) = 2\Tr\bigl(A(A^2 - B^2)(A - B)\bigr) = 2\|A H\|_2^2 + 2\|A^{1/2} H B^{1/2}\|_2^2 \ge 0.
+\]
+Indeed, expanding both sides yields $2\Tr(A^4 - A^3 B - A^2 B^2 + A B^3)$ by trace cyclicity.
+This identity and its positivity on $\overline{\PP}_2$ are machine-checked in Lean~4 (\texttt{Sym2.half\_sos\_identity} and \texttt{Sym2.half\_g\_nonneg\_psd}).
+\end{remark}
+
+\section{Certified Exact Rational Witnesses and Five-Layer Verification}\label{sec:verify}
+
+All constants, inequalities, rational counterexamples, and algebraic identities in this paper are independently verified across five layers in the companion MIT-licensed repository \url{https://github.com/lluiseriksson/power-mean-monotonicity-phase-diagram}:
+
+\begin{enumerate}
+  \item \emph{Layer~1 (\texttt{verify/verify\_zero\_float.py}):} strictly zero-float Python script verified by self-AST audit to have tuple $(0, 0, 0)$ (zero floating-point literals, zero \texttt{float()} calls, zero imports of \texttt{math}, \texttt{numpy}, \texttt{scipy}, or \texttt{mpmath}).
+  All rational witnesses are checked in exact \texttt{fractions.Fraction} arithmetic using exact Pythagorean rotations $U = \begin{pmatrix} c & -s \\ s & c \end{pmatrix}$ ($c^2 + s^2 = 1$), and all transcendental enclosures and direct weighted in-betweenness violations $\|Y - M_p(t; X, Y)\|_q > \|Y - X\|_q$ are certified using 256-bit outward-rounded FLINT-Arb ball arithmetic (\texttt{python-flint}), with explicit verification of $X^p > 0$ and of $M_p(t; X, Y) = Z$ to tolerance $10^{-40}$.
+  Specifically, the $p_*$ enclosure implements Lemma~\ref{lem:pstar}: lower bound via $Q(\alpha_0, y_0; p_-) < 0$ with $\alpha_0 y_0 > 1$; tail cutoff $Y_{\max} = 14000$ via $p_+ \cdot 14000^{p_+} > 1$; and upper bound via 95 exact rational bisection steps enclosing $y_{\mathrm{hi}}(p_+) \in [y_{\mathrm{hi}}^-, y_{\mathrm{hi}}^+]$ strictly above $y_{\mathrm{peak}}(p_+)$, followed by certifying $h_{p_+}([y_{\mathrm{hi}}^-, y_{\mathrm{hi}}^+]) - 2\sqrt{1 - 2 p_+} < -2.49 \times 10^{-20}$.
+  The $p_{\mathrm{op}}$ enclosure certifies $\phi_{\mathrm{op}}(p_{\mathrm{op}}^-) > 0$ and $\phi_{\mathrm{op}}(p_{\mathrm{op}}^+) < 0$ using strict monotonicity $\phi_{\mathrm{op}}' < 0$ on $(0, 1/2)$.
+  \item \emph{Layer~2 (\texttt{verify/hp\_check.py}):} independent 120-digit \texttt{mpmath} verification cross-checking $p_*$, $r_*$, $y_*$, $\alpha_*$, $p_{\mathrm{op}}$, the Theorem~\ref{thm:conj2} asymptotic~\eqref{eq:thm2-exact}, nine direct monotonicity failures (including $p = 2.05$), and positive-regime stress checks (\texttt{HP\_ALL\_PASS}).
+  \item \emph{Layer~3 (\texttt{tests/test\_suite.py}):} \texttt{pytest -W error} test suite including adversarial negative controls (confirming the AST gate rejects floats, commuting matrices and boundary exponents $p = 2, 1, 1/2, 1/5$ do not violate monotonicity, and swapping $p_-$ with $p_+$ reverses the sign of $h_p(y_*) - 2\sqrt{1 - 2 p}$).
+  \item \emph{Layer~4 (\texttt{lean/PowerMeanMonotonicity.lean}, \texttt{lean/AuditAxioms.lean}):} Lean~4.36.0 \texttt{Init}-only formalization built with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and axioms strictly contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}), using a verified constructive multivariate polynomial normalizer \texttt{Poly.sound}.
+  It formalizes 48 theorems in total (with all 31 main algebraic and witness theorems audited in \texttt{AuditAxioms.lean}) covering the $p = 1/2$ master identity and contraction factor, the $p = 1/2$ sum-of-squares positivity on $\overline{\PP}_2$, the $2 \times 2$ spectral kernel decomposition ($r = 3, 4, 5$), the rank-one discriminant identity, and all ten exact rational counterexample certificates listed in Table~\ref{tab:witnesses}.
+  \item \emph{Layer~5:} continuous integration on GitHub Actions running Layers~1 through~4 plus cryptographic \texttt{SHA256SUMS} integrity checks.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Certified exact rational $2 \times 2$ witnesses $(Z, Y) \in \PP_2(\QQ)^2$ with $Z = \diag(1, z)$, $Y = U\diag(y_1, y_2) U^T$, $U = \begin{pmatrix} c & -s \\ s & c \end{pmatrix}$ ($c^2 + s^2 = 1$), verified in both exact $\QQ$ (Layer~1 and Lean~4) and direct FLINT-Arb in-betweenness violation $\|Y - M_p(t; X, Y)\|_q - \|Y - X\|_q > 0$.}
+\label{tab:witnesses}
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+Thm & $(p, q)$ & $z$ & $(y_1, y_2)$ & $(c, s)$ & $1 - t$ & Exact-$\QQ$ / Lean~4 & Arb Excess \\
+\midrule
+\ref{thm:conj2} & $(5/2, 2)$ & $10^{-2}$ & $(1, 10^{-6})$ & $(\frac{899}{901}, \frac{60}{901})$ & $10^{-7}$ & $g_{5/2,2} < 0$ & $1.16 \times 10^{-9}$ \\
+\ref{thm:conj2} & $(3, 2)$ & $1/8$ & $(1, 10^{-3})$ & $(\frac{99}{101}, \frac{20}{101})$ & $10^{-3}$ & $g_{3,2} < 0$ & $3.50 \times 10^{-6}$ \\
+\ref{thm:conj2} & $(4, 2)$ & $1/4$ & $(1, 10^{-3})$ & $(\frac{12}{13}, \frac{5}{13})$ & $10^{-2}$ & $g_{4,2} < 0$ & $7.17 \times 10^{-4}$ \\
+\ref{thm:conj2} & $(6, 2)$ & $1/4$ & $(1, 10^{-3})$ & $(\frac{15}{17}, \frac{8}{17})$ & $10^{-4}$ & $g_{6,2} < 0$ & $1.18 \times 10^{-4}$ \\
+\ref{thm:rigidity} & $(2, 1)$ & $10^{-2}$ & $(2, 10^{-2})$ & $(\frac{12}{13}, \frac{5}{13})$ & $10^{-6}$ & $\det M < 0$, $\mathrm{num} < 0$ & $5.24 \times 10^{-6}$ \\
+\ref{thm:rigidity} & $(2, 4)$ & $1/500$ & $(1/2, 10^{-3})$ & $(\frac{12}{13}, \frac{5}{13})$ & $10^{-7}$ & $(M^3)_{22} > 0$, $g_{2,4} < 0$ & $9.63 \times 10^{-9}$ \\
+\ref{thm:rigidity} & $(2, \infty)$ & $1/500$ & $(1/2, 10^{-3})$ & $(\frac{12}{13}, \frac{5}{13})$ & $10^{-7}$ & $\Tr D < 0$, $(\Tr D)^2\Delta > \mathrm{num}^2$ & $1.56 \times 10^{-8}$ \\
+\ref{thm:lower} & $(1/6, 2)$ & $10^{-12}$ & $((9/5)^6, 10^{-12})$ & $(\frac{5}{13}, \frac{12}{13})$ & $10^{-4}$ & $g_{1/6,2} < 0$ & $6.02 \times 10^{-6}$ \\
+\ref{thm:lower} & $(-1, 2)$ & $1/10$ & $(10, 10^{-2})$ & $(\frac{3}{5}, \frac{4}{5})$ & $10^{-5}$ & $g_{-1,2} = -\frac{1874251791}{15625000}$ & $1.24 \times 10^{-4}$ \\
+\ref{thm:half-op} & $(1/4, \infty)$ & $10^{-8}$ & $((4/3)^4, 10^{-8})$ & $(\frac{20}{101}, \frac{99}{101})$ & $10^{-5}$ & $\Tr D > 0$, $(\Tr D)^2\Delta > \mathrm{num}^2$ & $8.31 \times 10^{-8}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open Questions}\label{sec:open}
+
+Our results completely determine the phase diagram for $p > 1$ across all Schatten norms $q \in [1, \infty]$ and all dimensions $n \ge 2$, for $p \le 0$ across all $q \in [1, \infty]$ and all $n \ge 2$, for $p = 1/2$ across all unitarily invariant norms and all $n \ge 1$, and for $q = 2$ across all $p \in \RR$ in dimension $n = 2$ (as well as rank-one $Z$ in all $n \ge 2$).
+Two natural questions remain open for future work:
+\begin{enumerate}
+  \item For $q = 2$ and dimensions $n \ge 3$, does Euclidean distance monotonicity hold throughout the entire interval $p \in [p_*, 1/2)$?
+  Whether the $2 \times 2$ lower critical exponent $p_* = 0.18023710934283\ldots$ persists in all dimensions $n \ge 3$ remains open, because for $n \ge 3$ the off-diagonal products $B_{ij}(B^r)_{ji}$ ($i \neq j$) no longer have fixed sign and the kernel $K_r(x, y)$ ceases to be positive semidefinite for $r > 3$.
+  \item For $q \in [1, \infty] \setminus \{2\}$, what is the exact lower threshold $p_{\min}(q) \in (0, 1/2]$ below which Schatten-$q$ distance monotonicity fails, and does distance monotonicity hold for all $p \in [1/2, 1]$ in every unitarily invariant norm?
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{Audenaert2013}
+K.~M.~R.~Audenaert,
+\emph{In-betweenness, a geometrical monotonicity property for operator means},
+Linear Algebra Appl.\ \textbf{438} (2013), no.~4, 1769 to 1778.
+
+\bibitem{AudenaertHiai2013}
+K.~M.~R.~Audenaert and F.~Hiai,
+\emph{On matrix inequalities between the power means: counterexamples},
+Linear Algebra Appl.\ \textbf{439} (2013), no.~5, 1590 to 1604.
+
+\bibitem{AudenaertKittaneh2017}
+K.~M.~R.~Audenaert and F.~Kittaneh,
+\emph{Problems and conjectures in matrix and operator inequalities},
+in: \emph{Etudes Op\'eratorielles}, Banach Center Publ.\ \textbf{112}, Polish Acad.\ Sci.\ Inst.\ Math., Warsaw, 2017, pp.~15 to 31 (preprint \texttt{arXiv:1201.5232}, 2012).
+
+\bibitem{BhagwatSubramanian1978}
+K.~V.~Bhagwat and R.~Subramanian,
+\emph{Inequalities between means of positive operators},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{83} (1978), no.~3, 393 to 401.
+
+\bibitem{Bhatia1997}
+R.~Bhatia,
+\emph{Matrix Analysis},
+Graduate Texts in Mathematics \textbf{169}, Springer, New York, 1997.
+
+\bibitem{BirmanKoplienkoSolomyak1975}
+M.~S.~Birman, L.~S.~Koplienko, and M.~Z.~Solomyak,
+\emph{Estimates for the spectrum of the difference between fractional powers of two self-adjoint operators},
+Izv.\ Vyssh.\ Uchebn.\ Zaved.\ Mat.\ (1975), no.~3, 3 to 10.
+
+\bibitem{DinhDumitruFranco2017}
+T.~H.~Dinh, R.~Dumitru, and J.~A.~Franco,
+\emph{On the monotonicity of weighted power means for matrices},
+Linear Algebra Appl.\ \textbf{527} (2017), 128 to 140.
+
+\bibitem{KuboAndo1980}
+F.~Kubo and T.~Ando,
+\emph{Means of positive linear operators},
+Math.\ Ann.\ \textbf{246} (1980), no.~3, 205 to 224.
+
+\end{thebibliography}
+
+\end{document}

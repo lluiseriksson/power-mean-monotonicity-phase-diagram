@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this verification suite or manuscript, please cite it as below."
+title: "Complete Resolution of Audenaert and Kittaneh's Power Mean Monotonicity Conjecture and Schatten-q Rigidity"
+type: software
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluís"
+    email: "editor@airr.science"
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/lluiseriksson/power-mean-monotonicity-phase-diagram"
+keywords:
+  - matrix power means
+  - Audenaert-Kittaneh conjecture
+  - in-betweenness
+  - distance monotonicity
+  - Schatten norms
+  - Lean 4
