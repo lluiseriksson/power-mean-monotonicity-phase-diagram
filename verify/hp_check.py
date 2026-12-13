@@ -82,18 +82,24 @@ def check_constants():
 
 
 def check_asymptotic_theorem2():
-    # Verify exact leading asymptotic g_{p,2}(Z(z), Y_0(z)) / (-(1/(4p)) z^(3-p)) -> 1 as z -> 0+ for p > 2
+    # Verify exact printed identity (eq. thm2-exact) AND leading asymptotic for p > 2
     for p_str in ["2.1", "2.5", "3.0", "4.0"]:
         p = mp.mpf(p_str)
+        for z_str in ["0.1", "1e-18"]:
+            z = mp.mpf(z_str)
+            s2 = z / 2
+            c2 = 1 - s2
+            g = (s2 * s2) / p + (z - s2) * (z ** p - s2) * (z ** (1 - p)) / p + 2 * (1 - z) / (1 - z ** p) * c2 * s2
+            g_exact = -(z ** (3 - p)) / (4 * p) + z * (((1 - z) / (1 - z ** p)) * (1 - z / 2) + 3 * z / (4 * p))
+            assert abs(g - g_exact) < mp.mpf("1e-100"), f"Exact identity mismatch at p={p_str}, z={z_str}"
         z = mp.mpf("1e-18")
         s2 = z / 2
         c2 = 1 - s2
-        # exact rank-1 formula at y1 = 1, y2 = 0
         g = (s2 * s2) / p + (z - s2) * (z ** p - s2) * (z ** (1 - p)) / p + 2 * (1 - z) / (1 - z ** p) * c2 * s2
         pred = -(z ** (3 - p)) / (4 * p) + z
         ratio = g / pred
         assert abs(ratio - 1) < mp.mpf("1e-12"), f"Asymptotic mismatch at p={p_str}: ratio={ratio}"
-    print("  Theorem 2 asymptotic check PASS (p in {2.1, 2.5, 3.0, 4.0})")
+    print("  Theorem 2 exact identity and asymptotic check PASS (p in {2.1, 2.5, 3.0, 4.0})")
 
 
 def check_direct_monotonicity_failures():

@@ -264,6 +264,24 @@ def exact_g_q2_inv_int_r(a: Fraction, b1: Fraction, b2: Fraction, c: Fraction, s
 
 def certify_theorem2():
     print("[1/5] Certifying Theorem 2 (Audenaert-Kittaneh Conjecture 2 refutation for p > 2, q = 2)...")
+    # Exact-Q check of the printed Theorem 2 identity (eq. thm2-exact) for integer p in {3, 4, 5}
+    for p_id in (3, 4, 5):
+        z_id = Fraction(1, 10)
+        s2_id = z_id / Fraction(2)
+        zp_id = z_id ** p_id
+        lhs_id = (
+            (s2_id * s2_id) / Fraction(p_id)
+            + (Fraction(1, p_id) / (z_id ** (p_id - 1))) * (z_id - s2_id) * (zp_id - s2_id)
+            + Fraction(2) * ((Fraction(1) - z_id) / (Fraction(1) - zp_id)) * s2_id * (Fraction(1) - s2_id)
+        )
+        rhs_id = (
+            -(Fraction(1, 4 * p_id) / (z_id ** (p_id - 3)))
+            + z_id * (
+                ((Fraction(1) - z_id) / (Fraction(1) - zp_id)) * (Fraction(1) - z_id / Fraction(2))
+                + Fraction(3, 4 * p_id) * z_id
+            )
+        )
+        assert lhs_id == rhs_id, f"Theorem 2 exact identity mismatch at p={p_id}: {lhs_id} != {rhs_id}"
     cases_int = [
         (3, Fraction(1, 8), Fraction(1), Fraction(1, 1000), Fraction(99, 101), Fraction(20, 101), Fraction(999, 1000)),
         (4, Fraction(1, 4), Fraction(1), Fraction(1, 1000), Fraction(12, 13), Fraction(5, 13), Fraction(99, 100)),
@@ -423,7 +441,7 @@ def certify_theorem4():
 
     r_lo = one / p_hi
     r_hi = one / p_lo
-    print(f"  ARB PASS p_* in ({p_lo_q}, {p_hi_q}) [width 1e-20], margin_hi < {margin_hi.upper()}")
+    print(f"  ARB PASS p_* in ({p_lo_q}, {p_hi_q}) [width 1e-20], Q_lo < {Q_lo.upper()}, margin_hi < {margin_hi.upper()}")
     print(f"  ARB PASS r_* = 1/p_* in ({r_lo.lower()}, {r_hi.upper()})")
 
     # Exact Q witness for q = 2, p = 1/6 < p_* (r = 6)

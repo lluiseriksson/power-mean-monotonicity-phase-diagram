@@ -681,6 +681,28 @@ theorem rank1_discriminant_identity (p a y yp : Int) :
     (Poly.sub (Poly.add (Poly.mul pV pV) (Poly.mul four pA)) (Poly.mul pB pB))
     (by decide)
 
+theorem thm2_exact_identity (p z zp : Int) :
+    z * z * zp * (1 - zp)
+    + z * z * (2 * zp - z) * (1 - zp)
+    + 2 * p * z * (1 - z) * (2 - z) * zp
+    = -(z * z * z) * (1 - zp)
+    + 2 * p * z * (1 - z) * (2 - z) * zp
+    + 3 * z * z * zp * (1 - zp) := by
+  let env : Nat → Int := fun | 0 => p | 1 => z | 2 => zp | _ => 0
+  let pp := Poly.var 0; let pz := Poly.var 1; let pzp := Poly.var 2
+  let one := Poly.const 1; let two := Poly.const 2; let three := Poly.const 3
+  let pz2 := Poly.mul pz pz
+  let pz3 := Poly.mul pz2 pz
+  let omzp := Poly.sub one pzp
+  let off := Poly.mul (Poly.mul (Poly.mul (Poly.mul (Poly.mul two pp) pz) (Poly.sub one pz)) (Poly.sub two pz)) pzp
+  let lhs := Poly.add (Poly.add
+    (Poly.mul (Poly.mul pz2 pzp) omzp)
+    (Poly.mul (Poly.mul pz2 (Poly.sub (Poly.mul two pzp) pz)) omzp)) off
+  let rhs := Poly.add (Poly.add
+    (Poly.mul (Poly.neg pz3) omzp) off)
+    (Poly.mul (Poly.mul (Poly.mul (Poly.mul three pz) pz) pzp) omzp)
+  exact Poly.sound env lhs rhs (by decide)
+
 -- ============================================================================
 -- Exact Rational Counterexample Certificates (Verified via Q + kernel decide)
 -- ============================================================================

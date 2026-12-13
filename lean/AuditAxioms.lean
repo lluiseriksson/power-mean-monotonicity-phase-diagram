@@ -16,6 +16,7 @@ import PowerMeanMonotonicity
 #print axioms PowerMeanMonotonicity.kr_nonneg_r5
 #print axioms PowerMeanMonotonicity.offdiag_prod_nonneg
 #print axioms PowerMeanMonotonicity.rank1_discriminant_identity
+#print axioms PowerMeanMonotonicity.thm2_exact_identity
 #print axioms PowerMeanMonotonicity.pyth_99_20_101
 #print axioms PowerMeanMonotonicity.thm2_witness_p3_neg
 #print axioms PowerMeanMonotonicity.pyth_12_5_13

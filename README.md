@@ -1,8 +1,8 @@
-# Complete Resolution of Audenaert and Kittaneh's Power Mean Monotonicity Conjecture and Schatten-$q$ Rigidity
+# Resolution of Audenaert and Kittaneh's Power Mean Monotonicity Conjecture, Schatten-$q$ Rigidity, and the $2 \times 2$ Euclidean Phase Diagram
 
 Companion five-layer verification repository for the manuscript:
 
-> **Lluís Eriksson**, *Complete Resolution of Audenaert and Kittaneh's Power Mean Monotonicity Conjecture and Schatten-$q$ Rigidity*, December 2026 (`paper/main.pdf`).
+> **Lluís Eriksson**, *Resolution of Audenaert and Kittaneh's Power Mean Monotonicity Conjecture, Schatten-$q$ Rigidity, and the $2 \times 2$ Euclidean Phase Diagram*, December 2026 (`paper/main.pdf`).
 
 ## Summary of Main Results
 
@@ -32,7 +32,7 @@ python3 verify/hp_check.py
 # Layer 3: Pytest suite with adversarial negative controls
 pytest -W error -v tests/test_suite.py
 
-# Layer 4: Init-only Lean 4.36.0 formalization (48 theorems, 31 audited main theorems)
+# Layer 4: Init-only Lean 4.36.0 formalization (49 theorems, 32 audited main theorems)
 cd lean
 lake build PowerMeanMonotonicity
 lake env lean -DwarningAsError=true AuditAxioms.lean
