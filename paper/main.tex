@@ -40,7 +40,7 @@
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\id}{\operatorname{id}}
 
-\title{Resolution of Audenaert and Kittaneh's Power Mean Monotonicity Conjecture, Schatten-\texorpdfstring{$q$}{q} Rigidity, and the \texorpdfstring{$2 \times 2$}{2x2} Euclidean Phase Diagram}
+\title{Sharp Upper Thresholds, Schatten-\texorpdfstring{$q$}{q} Rigidity, and the \texorpdfstring{$2 \times 2$}{2x2} Euclidean Phase Diagram for Matrix Power Mean Monotonicity}
 
 \author{Llu\'{i}s Eriksson\\[3pt]
 \small Independent Researcher, \"{O}stersund, Sweden\\
@@ -58,14 +58,14 @@ In his work on metric in-betweenness for operator means, Audenaert (2013) proved
 In their problem collection (2012, published 2017), Audenaert and Kittaneh posed Conjecture~2 predicting that Euclidean monotonicity persists for all $p \ge 2$, and asked whether monotonicity holds in general Schatten $q$-norm metrics $\delta_q(X, Y) = \|X - Y\|_q$.
 Dinh, Dumitru, and Franco (2017) established Euclidean monotonicity for $1/2 \le p \le 1$ and exhibited a single counterexample at $p = 6$, leaving the interval $(2, 6)$, the regime $p < 1/2$, and all norms $q \neq 2$ unresolved.
 
-We resolve Audenaert and Kittaneh's Conjecture~2, determine the exact upper monotonicity threshold across all Schatten norms $q \in [1, \infty]$, settle all nonpositive exponents $p \le 0$, and determine the $2 \times 2$ Euclidean phase diagram.
-First, we prove an exact global equivalence for every $n \ge 1$, $q \in [1, \infty]$, and $p \in \RR$: distance monotonicity, weighted in-betweenness, and nonnegativity of the infinitesimal Loewner-gradient functional $\widetilde{g}_{p,q}(Z, Y)$ on $\PP_n \times \PP_n$ are equivalent.
-Second, we refute Conjecture~2 for every $p > 2$ in every dimension $n \ge 2$, establishing the exact upper threshold $p_{\max}(2) = 2$.
+We determine the sharp upper monotonicity threshold for Audenaert and Kittaneh's Conjecture~2 and for every Schatten norm $q \in [1, \infty]$, settle all nonpositive exponents $p \le 0$, and determine the complete $2 \times 2$ Euclidean phase diagram.
+First, we establish an exact global equivalence for every $n \ge 1$, $q \in [1, \infty]$, and $p \in \RR$: distance monotonicity, weighted in-betweenness (whose direct equivalence follows from path reparametrization), and nonnegativity of the infinitesimal Loewner-gradient functional $\widetilde{g}_{p,q}(Z, Y)$ on $\PP_n \times \PP_n$ are equivalent.
+Second, sharpening the $p = 6$ counterexample of Dinh, Dumitru, and Franco, we refute Conjecture~2 for every $p > 2$ in every dimension $n \ge 2$, establishing the exact upper threshold $p_{\max}(2) = 2$.
 Third, we prove a sharp rigidity theorem for Schatten $q$-norms: for every $q \in [1, \infty] \setminus \{2\}$, every $p > 1$, and every $n \ge 2$, Schatten-$q$ monotonicity and weighted in-betweenness fail; thus $p_{\max}(q) = 1$ for $q \neq 2$, and $q = 2$ is the unique Schatten norm admitting any monotone power mean with $p > 1$.
 Fourth, we prove purely analytically the existence and uniqueness of a critical exponent $p_* \in (0, 1/5)$ (with computer-assisted 20-digit FLINT-Arb enclosure $p_* = 0.1802371093428306287\ldots$, $r_* = 1/p_* = 5.548246993341926023\ldots$), establish all-dimension global failure for all $p < p_*$ ($q = 2$) and for all $p \le 0$ (including the log-Euclidean mean $p = 0$ and the harmonic mean $p = -1$) in every Schatten norm $q \in [1, \infty]$, characterize nonnegativity of the rank-one limiting functional $g_{p,2}(e_1 e_1^*, Y)$ on $(0, 1]$ across all $n \ge 2$ as $p \in [p_*, 1]$, and prove the $2 \times 2$ characterization that Euclidean monotonicity holds on $\PP_2$ if and only if $p \in [p_*, 2]$.
-Fifth, at $p = 1/2$ we prove universal monotonicity across all unitarily invariant norms and all dimensions $n \ge 1$ with the contraction factor $1 - (1 - s/t)^2$ (attained sharply at $t = 1$ as $X \to 0^+$), and for the operator norm ($q = \infty$) we derive the explicit transcendental lower obstruction $p < p_{\mathrm{op}} = 0.2771079188168522044\ldots$ solving $((1 - p)/p)^{1 - p} = 2$ in all $n \ge 2$ (20-digit enclosure computer-certified in FLINT-Arb).
+Fifth, at $p = 1/2$ we prove universal monotonicity across all unitarily invariant norms and all dimensions $n \ge 1$ with the contraction factor $1 - (1 - s/t)^2$ (asymptotically sharp at $t = 1$ as $X \to 0^+$), and for the operator norm ($q = \infty$) we derive the explicit transcendental lower obstruction $p < p_{\mathrm{op}} = 0.2771079188168522044\ldots$ solving $((1 - p)/p)^{1 - p} = 2$ in all $n \ge 2$ (20-digit enclosure computer-certified in FLINT-Arb).
 Three regimes remain open and are recorded in Section~8: $q = 2$ for $n \ge 3$ on $[p_*, 1/2)$, $q = \infty$ on $[p_{\mathrm{op}}, 1/2)$, and $q \neq 2$ on $(0, 1) \setminus \{1/2\}$.
-All analytic proofs are presented in full in Sections~2 through~6; the 20-digit enclosures of $p_*$, $r_*$, and $p_{\mathrm{op}}$, direct in-betweenness violations, finite-dimensional algebraic identities, and ten exact rational counterexample witnesses are independently verified in exact rational arithmetic, FLINT-Arb ball arithmetic, 120-digit \texttt{mpmath}, and \texttt{Init}-only Lean~4.36.0.
+All analytic proofs are presented in full in Sections~2 through~6; the 20-digit enclosures of $p_*$, $r_*$, and $p_{\mathrm{op}}$ and direct in-betweenness violations are certified in exact rational and FLINT-Arb arithmetic (cross-checked in 120-digit \texttt{mpmath}), while the finite-dimensional polynomial identities and ten exact rational counterexample witnesses are additionally machine-checked in \texttt{Init}-only Lean~4.36.0.
 
 \medskip
 \noindent\textbf{MSC 2020:} Primary 47A64, 15A45; Secondary 15A60, 47A63.
@@ -119,14 +119,15 @@ For fixed $n \ge 2$ and $q \in [1, \infty]$, define the upper monotonicity thres
 \[
   p_{\max}(q) := \sup\bigl\{p \in \RR : M_p(t; X, Y) \text{ is Schatten-}q \text{ distance-monotonic on } \PP_n\bigr\}.
 \]
-(As Theorems~\ref{thm:conj2} and~\ref{thm:rigidity} show, $p_{\max}(q)$ is independent of $n \ge 2$.)
+(The set of monotone exponents is not a priori assumed to be an interval; as Theorems~\ref{thm:conj2} and~\ref{thm:rigidity} show, $p_{\max}(q)$ is independent of $n \ge 2$.)
 Throughout, for a Hermitian matrix $H$ and $q \in [1, \infty]$, let $D^+_H \|\cdot\|_q(\Delta) := \lim_{h \to 0^+} h^{-1}(\|H + h \Delta\|_q - \|H\|_q)$ denote the one-sided directional derivative of the convex norm $\|\cdot\|_q$ at $H$ in direction $\Delta$.
 Whenever $1 < q < \infty$ and $H \neq 0$, $\|\cdot\|_q$ is Fr\'echet differentiable at $H$ with
 \[
   D^+_H \|\cdot\|_q(\Delta) = \|H\|_q^{1 - q} \Tr\bigl(G_q(H) \Delta\bigr), \qquad G_q(H) := |H|^{q - 2} H,
 \]
-and at $q = 2$ the factor $G_2(H) = H$ extends smoothly to $H = 0$.
-Whenever $q = 1$ and $H$ is invertible, $D^+_H \|\cdot\|_1(\Delta) = \Tr(\operatorname{sgn}(H)\Delta)$ with $G_1(H) := \operatorname{sgn}(H)$; whenever $q = \infty$ and $H$ has a unique eigenvalue $\lambda_*$ of maximum modulus $|\lambda_*| = \|H\|_\infty$ with unit eigenvector $u_*$, $D^+_H \|\cdot\|_\infty(\Delta) = \operatorname{sgn}(\lambda_*) \langle u_*, \Delta u_* \rangle = \Tr(G_\infty(H)\Delta)$ with $G_\infty(H) := \operatorname{sgn}(\lambda_*) u_* u_*^*$.
+and $H \mapsto G_q(H)$ is continuous on Hermitian matrices (smooth on invertible Hermitian matrices, and smooth everywhere at $q = 2$ where $G_2(H) = H$).
+Whenever $q = 1$ and $H$ is invertible, all eigenvalues of nearby Hermitian matrices $H'$ remain nonzero of unchanged sign, so $\|H'\|_1 = \Tr(\operatorname{sgn}(H') H')$ is real-analytic near $H$ with continuous gradient $G_1(H) := \operatorname{sgn}(H)$ and $D^+_H \|\cdot\|_1(\Delta) = \Tr(G_1(H)\Delta)$ (by the Riesz spectral projector calculus).
+Whenever $q = \infty$ and $H$ has a unique eigenvalue $\lambda_*$ of maximum modulus $|\lambda_*| = \|H\|_\infty$ (which is necessarily simple) with unit eigenvector $u_*$, simple-eigenvalue perturbation theory implies that $\lambda_*(H')$ and its spectral projector $P_*(H') = u_*(H') u_*(H')^*$ depend real-analytically on Hermitian $H'$ near $H$, so $\|H'\|_\infty = \operatorname{sgn}(\lambda_*)\lambda_*(H')$ is smooth near $H$ with continuous gradient $G_\infty(H) := \operatorname{sgn}(\lambda_*) u_* u_*^*$ and $D^+_H \|\cdot\|_\infty(\Delta) = \Tr(G_\infty(H)\Delta)$.
 
 For $Z, Y \in \PP_n$ and $p \in \RR$, define the tangent vector along the power-mean curve at $Z$ by
 \begin{equation}\label{eq:tangent-D}
@@ -152,8 +153,8 @@ The following three assertions are equivalent:
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Complete Global Refutation of Audenaert and Kittaneh Conjecture~2]\label{thm:conj2}
-For every dimension $n \ge 2$ and every $p > 2$, Euclidean ($q = 2$) distance monotonicity and weighted in-betweenness of $M_p(t; X, Y)$ fail on $\PP_n$.
+\begin{theorem}[Sharp Upper Threshold for Audenaert and Kittaneh Conjecture~2]\label{thm:conj2}
+For every dimension $n \ge 2$ and every $p > 2$, Euclidean ($q = 2$) distance monotonicity and weighted in-betweenness of $M_p(t; X, Y)$ fail on $\PP_n$ (sharpening the $p = 6$ counterexample of~\cite{DinhDumitruFranco2017} to all $p > 2$).
 Combined with Audenaert's positivity for $p \in [1, 2]$, the exact Euclidean upper critical exponent is
 \[
   p_{\max}(2) = 2
@@ -177,7 +178,7 @@ Equivalently, $(p_*, y_*)$ is the unique solution in $(0, 1/2) \times (1, \infty
   y^{\frac{1 - p}{2}} + y^{-\frac{1 - p}{2}} - 2 p y^{\frac{1 + p}{2}} &= 2\sqrt{1 - 2 p}, \label{eq:pstar-1} \\
   (1 - p)\bigl(y^{-p} - y^{-1}\bigr) &= 2 p (1 + p). \label{eq:pstar-2}
 \end{align}
-Existence and uniqueness of $(p_*, y_*)$ are purely analytic (Lemma~\ref{lem:pstar}); computer-assisted 256-bit FLINT-Arb ball arithmetic certifies the 20-digit enclosures
+Existence and uniqueness of $(p_*, y_*)$ are purely analytic (Lemma~\ref{lem:pstar}); computer-assisted 256-bit FLINT-Arb ball arithmetic certifies the 20-digit enclosure of $p_*$ and hence of $r_* = 1/p_*$ (from $1/p_+$ and $1/p_-$):
 \begin{align*}
   p_* &\in \bigl[0.18023710934283062873,\; 0.18023710934283062874\bigr], \\
   r_* = 1/p_* &\in \bigl[5.5482469933419260229,\; 5.5482469933419260233\bigr].
@@ -219,7 +220,7 @@ Table~\ref{tab:phase} summarizes the resulting global phase diagram across all $
 \centering
 \small
 \setlength{\tabcolsep}{3.5pt}
-\caption{Global phase diagram of distance monotonicity and weighted in-betweenness for $M_p(t; X, Y)$ on $\PP_n$ ($n \ge 2$).}
+\caption{Partial phase diagram of distance monotonicity and weighted in-betweenness for $M_p(t; X, Y)$ on $\PP_n$ ($n \ge 2$) across resolved regimes.}
 \label{tab:phase}
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -227,7 +228,7 @@ Norm / Metric & Regime $p$ & Status on $\PP_n$ ($n \ge 2$) & Reference \\
 \midrule
 Euclidean ($q = 2$) & $p > 2$ & \textbf{FAILS} for all $n \ge 2$ & Theorem~\ref{thm:conj2} \\
 Euclidean ($q = 2$) & $1 \le p \le 2$ & \textbf{HOLDS} for all $n \ge 2$ & Audenaert~\cite{Audenaert2013}, Prop.~\ref{prop:p12} \\
-Euclidean ($q = 2$) & $1/2 \le p \le 1$ & \textbf{HOLDS} for all $n \ge 2$ & \cite{DinhDumitruFranco2017}; $n=2$ Thm.~\ref{thm:lower} \\
+Euclidean ($q = 2$) & $1/2 \le p \le 1$ & \textbf{HOLDS} (all $n$: \cite{DinhDumitruFranco2017}; $n=2$ here) & \cite{DinhDumitruFranco2017}, Thm.~\ref{thm:lower} \\
 Euclidean ($q = 2$) & $p_* \le p < 1/2$ & \textbf{HOLDS} ($n = 2$); $g_{p,2}(e_1 e_1^*, Y) \ge 0$ & Theorem~\ref{thm:lower}(b),(c) \\
 Euclidean ($q = 2$) & $p < p_*$ & \textbf{FAILS} for all $n \ge 2$ & Theorem~\ref{thm:lower}(a) \\
 \midrule
@@ -277,6 +278,7 @@ In the eigenbasis of $Z = \diag(z_1, \dots, z_n)$, the tangent matrix~\eqref{eq:
 
 \begin{proof}[Proof of Theorem~\ref{thm:equiv}]
 The implication \textup{(i)} $\Rightarrow$ \textup{(ii)} is immediate since $M_p(1; X, Y) = X$ and $t \le 1$.
+(Notice also that \textup{(ii)} $\Rightarrow$ \textup{(i)} directly in one line via the path-reparametrization identity $M_p(s; X, Y) = M_p(s/t;\, M_p(t; X, Y), Y)$ for $0 \le s \le t \le 1$, $t > 0$, a device implicit in~\cite{Audenaert2013,DinhDumitruFranco2017}; we prove the full cycle \textup{(i)} $\Rightarrow$ \textup{(ii)} $\Rightarrow$ \textup{(iii)} $\Rightarrow$ \textup{(i)} to connect directly to the infinitesimal criterion~\textup{(iii)}.)
 
 For \textup{(ii)} $\Rightarrow$ \textup{(iii)}, fix arbitrary $Z, Y \in \PP_n$.
 If $p \neq 0$, then $Z^p \in \PP_n$ is strictly positive definite, so there exists $t_0 \in (0, 1)$ such that $W(t) := t^{-1}(Z^p - (1 - t) Y^p) \in \PP_n$ for all $t \in [t_0, 1]$.
@@ -285,24 +287,28 @@ If $p = 0$, set $X(t) := \exp\bigl(t^{-1}(\log Z - (1 - t)\log Y)\bigr) \in \PP_
 Write $h := 1 - t > 0$ as $t \to 1^-$.
 For $p \neq 0$, $W(1 - h) = Z^p + \frac{h}{1 - h}(Z^p - Y^p) = Z^p + h(Z^p - Y^p) + O(h^2)$, so by Fr\'echet differentiability of $w \mapsto w^{1/p}$ on $\PP_n$,
 \[
-  X(1 - h) = Z + h \Delta_p(Z, Y) + O(h^2).
+  X(1 - h) = Z + h \Delta_p(Z, Y) + o(h).
 \]
 The same expansion holds for $p = 0$ by Fr\'echet differentiability of $\exp$.
 By weighted in-betweenness~\textup{(ii)} applied to $(X(1 - h), Y)$ at weight $1 - h$,
 \[
-  \|Z - Y\|_q = \|Y - M_p(1 - h; X(1 - h), Y)\|_q \le \|Y - X(1 - h)\|_q = \bigl\|(Z - Y) + h \Delta_p(Z, Y) + O(h^2)\bigr\|_q.
+  \|Z - Y\|_q = \|Y - M_p(1 - h; X(1 - h), Y)\|_q \le \|Y - X(1 - h)\|_q = \bigl\|(Z - Y) + h \Delta_p(Z, Y) + o(h)\bigr\|_q.
 \]
-Using the triangle inequality to peel off the $O(h^2)$ remainder, subtracting $\|Z - Y\|_q$, dividing by $h > 0$, and letting $h \to 0^+$ yields $\widetilde{g}_{p, q}(Z, Y) = D^+_{Z - Y}\|\cdot\|_q(\Delta_p(Z, Y)) \ge 0$.
+Using the triangle inequality to peel off the $o(h)$ remainder, subtracting $\|Z - Y\|_q$, dividing by $h > 0$, and letting $h \to 0^+$ yields $\widetilde{g}_{p, q}(Z, Y) = D^+_{Z - Y}\|\cdot\|_q(\Delta_p(Z, Y)) \ge 0$.
 
 For \textup{(iii)} $\Rightarrow$ \textup{(i)}, fix $X, Y \in \PP_n$ and define $\phi(t) := \|Y - M_p(t; X, Y)\|_q$ on $[0, 1]$.
-Since $t \mapsto M_p(t; X, Y)$ is $C^1$ on $[0, 1]$ with values in $\PP_n$ and $\|\cdot\|_q$ is convex and globally Lipschitz, $\phi$ is continuous on $[0, 1]$ and admits a right derivative $\phi'_+(t)$ at every $t \in (0, 1)$.
-Setting $Z_t := M_p(t; X, Y) \in \PP_n$, for $p \neq 0$ we have $Z_t^p = t X^p + (1 - t) Y^p$, whence the exact path-reparametrization identity
+Since $t \mapsto Z_t := M_p(t; X, Y)$ is $C^1$ on $[0, 1]$ with values in $\PP_n$, for every $t \in (0, 1)$ we have $Z_{t + h} - Y = (Z_t - Y) + h \dot{Z}_t + o(h)$ as $h \to 0^+$.
+By the reverse triangle inequality,
+\[
+  \Bigl|\bigl\|(Z_t - Y) + h \dot{Z}_t + o(h)\bigr\|_q - \bigl\|(Z_t - Y) + h \dot{Z}_t\bigr\|_q\Bigr| \le \|o(h)\|_q = o(h),
+\]
+so dividing by $h > 0$ and letting $h \to 0^+$ shows directly that $\phi$ is continuous on $[0, 1]$ and admits the right derivative $\phi'_+(t) = D^+_{Z_t - Y}\|\cdot\|_q(\dot{Z}_t)$ at every $t \in (0, 1)$.
+For $p \neq 0$ we have $Z_t^p = t X^p + (1 - t) Y^p$, whence the exact path-reparametrization identity
 \[
   X^p - Y^p = \frac{1}{t}\bigl(Z_t^p - Y^p\bigr)
 \]
 holds for all $t \in (0, 1]$; when $p = 0$, we likewise have $\log X - \log Y = t^{-1}(\log Z_t - \log Y)$.
-Consequently, $\frac{d}{dt} M_p(t; X, Y) = t^{-1} \Delta_p(Z_t, Y)$ for every $t \in (0, 1]$.
-By the chain rule for right directional derivatives of convex Lipschitz functions,
+Consequently, $\dot{Z}_t = t^{-1} \Delta_p(Z_t, Y)$ for every $t \in (0, 1]$, and therefore
 \[
   \phi'_+(t) = D^+_{Z_t - Y}\|\cdot\|_q\left(\frac{1}{t} \Delta_p(Z_t, Y)\right) = \frac{1}{t}\,\widetilde{g}_{p, q}(Z_t, Y) \ge 0 \qquad \forall\, t \in (0, 1),
 \]
@@ -462,7 +468,7 @@ For $p \in (0, 1)$, consider $Q(\alpha, y; p) = (1 - \alpha y)(1 - \alpha y^p) +
   \]
   Then $y \mapsto \alpha^*(y; p)$ is strictly decreasing on $(0, \infty)$, so $\{y > 1 : 0 < \alpha^*(y; p) < 1\}$ is a bounded open interval $(y_{\mathrm{entry}}(p), y_{\mathrm{exit}}(p))$ with $1 < y_{\mathrm{entry}}(p) < y_{\mathrm{exit}}(p) < p^{-1/p}$.
   For $y > 1$, $\min_{\alpha \in [0, 1]} Q(\alpha, y; p) < 0$ if and only if $y \in (y_{\mathrm{entry}}(p), y_{\mathrm{exit}}(p))$ and $h_p(y) > 2\sqrt{1 - 2 p}$.
-  \item[\textup{(d)}] There exists a unique merge exponent $p_{\mathrm{crit}} \in (0, 1/5)$ such that $h_p'(y) = 0$ has no solution on $(1, \infty)$ for $p > p_{\mathrm{crit}}$, a unique root $y_{\mathrm{peak}}(p_{\mathrm{crit}})$ at $p = p_{\mathrm{crit}}$, and exactly two roots $1 < y_{\mathrm{lo}}(p) < y_{\mathrm{peak}}(p) < y_{\mathrm{hi}}(p) < \infty$ for every $p \in (0, p_{\mathrm{crit}})$, where $y_{\mathrm{peak}}(p) := p^{-1/(1 - p)}$.
+  \item[\textup{(d)}] There exists a unique merge exponent $p_{\mathrm{crit}} \in (0, 1/5)$ such that $h_p'(y) = 0$ has no solution on $(1, \infty)$ for $p \in (p_{\mathrm{crit}}, 1/2)$, a unique root $y_{\mathrm{peak}}(p_{\mathrm{crit}})$ at $p = p_{\mathrm{crit}}$, and exactly two roots $1 < y_{\mathrm{lo}}(p) < y_{\mathrm{peak}}(p) < y_{\mathrm{hi}}(p) < \infty$ for every $p \in (0, p_{\mathrm{crit}})$, where $y_{\mathrm{peak}}(p) := p^{-1/(1 - p)}$.
   Moreover, $y_{\mathrm{entry}}(p) < y_{\mathrm{lo}}(p)$ and $h_p(y_{\mathrm{lo}}(p)) < 2\sqrt{1 - 2 p}$ for every $p \in (0, p_{\mathrm{crit}})$, while $Q(\alpha, y; p) \ge 0$ on $[0, 1] \times (0, \infty)$ for all $p \in [p_{\mathrm{crit}}, 1)$.
   Consequently, there exists a unique $p_* \in (0, p_{\mathrm{crit}}) \subset (0, 1/5)$ such that $\inf_{\alpha \in [0, 1],\, y > 0} Q(\alpha, y; p) \ge 0$ if and only if $p \in [p_*, 1)$, and $(p_*, y_*)$ with $y_* = y_{\mathrm{hi}}(p_*)$ is the unique solution of~\eqref{eq:pstar-1} and~\eqref{eq:pstar-2} in the entire domain $(0, 1/2) \times (1, \infty)$.
 \end{enumerate}
@@ -713,7 +719,7 @@ Substituting $L_r(a_1, a_2) = a_1^{r - 1} + a_2^{r - 1} + K_r(a_1, a_2)$ (formal
   + 2 K_r(a_1, a_2) B_{12}(B^r)_{21} \\
   &= a_1^{2 r}\, g_{p, 2}\bigl(e_1 e_1^*, (B / a_1)^r\bigr) + a_2^{2 r}\, g_{p, 2}\bigl(e_2 e_2^*, (B / a_2)^r\bigr) + 2 K_r(a_1, a_2) B_{12}(B^r)_{21}.
 \end{align*}
-The first two terms are nonnegative by part~\textup{(b)} since $p \in [p_*, 1/2]$, and the third term is nonnegative because $K_r(a_1, a_2) \ge 0$ and $B_{12}(B^r)_{21} \ge 0$.
+The first term is nonnegative by part~\textup{(b)} since $p \in [p_*, 1/2]$, the second term is likewise nonnegative by part~\textup{(b)} after swapping the two basis vectors $e_1 \leftrightarrow e_2$ (unitary invariance of $g_{p, 2}$), and the third term is nonnegative because $K_r(a_1, a_2) \ge 0$ and $B_{12}(B^r)_{21} \ge 0$.
 Hence $g_{p, 2}(A^r, B^r) \ge 0$.
 
 \emph{Subinterval $p \in [1/2, 1)$ ($r \in (1, 2]$).}
@@ -723,6 +729,7 @@ By the Hermite and Hadamard inequality for concave functions,
 \[
   L_r(a_1, a_2) = \frac{1}{a_1 - a_2}\int_{a_2}^{a_1} r t^{r - 1}\, dt \ge \frac{r}{2}\bigl(a_1^{r - 1} + a_2^{r - 1}\bigr).
 \]
+Let $B = \sum_{k = 1}^2 b_k u_k u_k^*$ be the spectral decomposition of $B$ ($b_k > 0$), and for $i \in \{1, 2\}$ define the discrete probability measure $\mu_i := \sum_{k = 1}^2 |\langle e_i, u_k \rangle|^2 \delta_{b_k}$ on $(0, \infty)$.
 Since $B_{12}(B^r)_{21} \ge 0$, substituting this lower bound and using $B_{ii}(B^r)_{ii} + B_{12}(B^r)_{21} = (B^{r + 1})_{ii}$ ($i = 1, 2$) yields
 \begin{align*}
   g_{p, 2}(A^r, B^r)
@@ -750,7 +757,7 @@ A direct algebraic expansion (formalized in Lean~4 as \texttt{Sym2.half\_master\
 \end{align}
 By the Birman, Koplienko, and Solomyak inequality and Ando's theorem~\cite{BirmanKoplienkoSolomyak1975,Ando1988} (see~\cite[Theorem~X.1.3]{Bhatia1997}), applying the square-root norm bound $\|P^{1/2} - Q^{1/2}\|_{(k)} \le \||P - Q|^{1/2}\|_{(k)}$ to $P := A_t^2$, $Q := B^2 \in \overline{\PP}_n$ for every Ky Fan $k$-norm ($1 \le k \le n$) yields the weak majorization of singular values
 \[
-  \sum_{j = 1}^k s_j(A_t - B) \le \sum_{j = 1}^k s_j\bigl(A_t^2 - B^2\bigr)^{1/2} \qquad (1 \le k \le n).
+  \sum_{j = 1}^k s_j(A_t - B) \le \sum_{j = 1}^k s_j\bigl(|A_t^2 - B^2|^{1/2}\bigr) = \sum_{j = 1}^k s_j\bigl(A_t^2 - B^2\bigr)^{1/2} \qquad (1 \le k \le n).
 \]
 Since $u \mapsto u^2$ is increasing and convex on $[0, \infty)$, preservation of weak majorization under increasing convex functions~\cite[Theorem~II.3.3 and Corollary~II.3.4]{Bhatia1997} gives
 \[
@@ -787,6 +794,7 @@ Now fix $p \in (0, p_{\mathrm{op}})$, so $((1 - p)/p)^{1 - p} > 2$, equivalently
 \[
   \frac{y^{1 - p}}{1 + y} > 2 p \qquad \text{at } y := \frac{1 - p}{p} > 1.
 \]
+(Differentiating $\log(y^{1 - p}/(1 + y))$ shows that $y = (1 - p)/p$ uniquely maximizes $y^{1 - p}/(1 + y)$ on $(0, \infty)$, so $p_{\mathrm{op}}$ is optimal within the small-$\alpha$ witness family below.)
 For small $\alpha \in (0, 1/2)$ and $z, \varepsilon > 0$, set $u = (\sqrt{\alpha}, \sqrt{1 - \alpha})^T$, $Z(z) = \diag(1, z)$, and $Y_\varepsilon = y u u^* + \varepsilon I_2 \in \PP_2$.
 Consider the limit $M_0(\alpha) = \diag(1, 0) - y u u^* = \begin{pmatrix} 1 - y\alpha & -y\sqrt{\alpha(1 - \alpha)} \\ -y\sqrt{\alpha(1 - \alpha)} & -y(1 - \alpha) \end{pmatrix}$.
 Because $y > 1$, $\Tr(M_0(\alpha)) = 1 - y < 0$ and $\det(M_0(\alpha)) = -y(1 - \alpha) < 0$, so the negative eigenvalue $\lambda_-(\alpha)$ is strictly larger in modulus than the positive eigenvalue $\lambda_+(\alpha)$ for all $\alpha \in (0, 1/2)$, and hence $\|\cdot\|_\infty$ is differentiable at $M_0(\alpha)$ with $G_\infty(M_0(\alpha)) = -v_-(\alpha) v_-(\alpha)^*$.
@@ -865,8 +873,8 @@ Three natural questions remain open for future work:
 \begin{enumerate}
   \item For $q = 2$ and dimensions $n \ge 3$, does Euclidean distance monotonicity hold throughout the entire interval $p \in [p_*, 1/2)$?
   Whether the $2 \times 2$ lower critical exponent $p_* = 0.18023710934283\ldots$ persists in all dimensions $n \ge 3$ remains open, because for $n \ge 3$ the off-diagonal products $B_{ij}(B^r)_{ji}$ ($i \neq j$) no longer have fixed sign.
-  \item For the operator norm $q = \infty$, what is the exact lower threshold in $[p_{\mathrm{op}}, 1/2]$ below which operator-norm distance monotonicity fails?
-  \item For $q \in [1, \infty] \setminus \{2\}$, what is the exact lower threshold $p_{\min}(q) \in (0, 1/2]$ below which Schatten-$q$ distance monotonicity fails, and does distance monotonicity hold for all $p \in [1/2, 1]$ in every unitarily invariant norm?
+  \item For the operator norm $q = \infty$, what is the exact set of monotone exponents in $[p_{\mathrm{op}}, 1]$ (in particular, is it an interval, and does monotonicity fail anywhere on $[p_{\mathrm{op}}, 1/2)$)?
+  \item For $q \in [1, \infty] \setminus \{2\}$, what is the exact set of Schatten-$q$ monotone exponents in $(0, 1]$ (in particular, does monotonicity hold throughout $[1/2, 1]$ for every unitarily invariant norm, and what is $\inf\{p > 0 : M_p \text{ is Schatten-}q \text{ monotone}\} \in [0, 1/2]$)?
 \end{enumerate}
 
 \begin{thebibliography}{11}

@@ -1,8 +1,8 @@
-# Resolution of Audenaert and Kittaneh's Power Mean Monotonicity Conjecture, Schatten-$q$ Rigidity, and the $2 \times 2$ Euclidean Phase Diagram
+# Sharp Upper Thresholds, Schatten-$q$ Rigidity, and the $2 \times 2$ Euclidean Phase Diagram for Matrix Power Mean Monotonicity
 
-Companion five-layer verification repository for the manuscript:
+Companion verification repository for the manuscript:
 
-> **Lluís Eriksson**, *Resolution of Audenaert and Kittaneh's Power Mean Monotonicity Conjecture, Schatten-$q$ Rigidity, and the $2 \times 2$ Euclidean Phase Diagram*, December 2026 (`paper/main.pdf`).
+> **Lluís Eriksson**, *Sharp Upper Thresholds, Schatten-$q$ Rigidity, and the $2 \times 2$ Euclidean Phase Diagram for Matrix Power Mean Monotonicity*, December 2026 (`paper/main.pdf`).
 
 ## Summary of Main Results
 

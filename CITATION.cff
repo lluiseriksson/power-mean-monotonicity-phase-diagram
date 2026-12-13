@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this verification suite or manuscript, please cite it as below."
-title: "Resolution of Audenaert and Kittaneh's Power Mean Monotonicity Conjecture, Schatten-q Rigidity, and the 2x2 Euclidean Phase Diagram"
+title: "Sharp Upper Thresholds, Schatten-q Rigidity, and the 2x2 Euclidean Phase Diagram for Matrix Power Mean Monotonicity"
 type: software
 authors:
   - family-names: "Eriksson"
