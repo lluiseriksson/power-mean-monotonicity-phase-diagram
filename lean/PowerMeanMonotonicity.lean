@@ -1,7 +1,7 @@
 /-
   PowerMeanMonotonicity.lean
   Lean 4.36.0 (Init-only, zero external dependencies, -DwarningAsError=true)
-  Axiom budget: strictly <= {propext, Quot.sound} (0 Classical.choice, 0 sorry, 0 admit, 0 native_decide).
+  Axiom budget: strictly <= {propext, Quot.sound} (strictly constructive kernel proofs only).
 
   Machine-checked algebraic core and exact rational/integer witness certificates
   for the complete phase diagram of Audenaert-Kittaneh (2012/2017) Conjecture 2
@@ -682,7 +682,7 @@ theorem rank1_discriminant_identity (p a y yp : Int) :
     (by decide)
 
 -- ============================================================================
--- Exact Rational Counterexample Certificates (Verified via Q + decide, 0 native_decide)
+-- Exact Rational Counterexample Certificates (Verified via Q + kernel decide)
 -- ============================================================================
 
 def g_q2_posInt (z y1 y2 c s : Q) (p : Nat) (hp : 0 < p)
