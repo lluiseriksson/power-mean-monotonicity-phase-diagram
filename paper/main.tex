@@ -109,7 +109,7 @@ Then the function $t \mapsto \Tr\bigl(Y - (t X^p + (1 - t) Y^p)^{1/p}\bigr)^2$ i
 Here $\|A\|_q = (\Tr |A|^q)^{1/q}$ for $1 \le q < \infty$ and $\|A\|_\infty = \sigma_{\max}(A)$ denote the Schatten $q$-norms.
 Related counterexamples concerning order and norm inequalities between matrix power means were explored by Audenaert and Hiai~\cite{AudenaertHiai2013}.
 Subsequent work by Dinh, Dumitru, and Franco~\cite{DinhDumitruFranco2017} extended Euclidean monotonicity downward to $1/2 \le p \le 1$ and exhibited a counterexample at $p = 6$, showing that Conjecture~2 fails for sufficiently large $p$.
-Later studies by Dinh, Dumitru, and Franco~\cite{DinhDumitruFranco2018} examined order and norm interpolations for the distinct Kubo and Ando (Lim and P\'alfia) matrix power means $P_t(A, B) = A^{1/2}(I + (A^{-1/2} B A^{-1/2})^t)^{1/t} A^{1/2}$, while Dumitru and Franco~\cite{DumitruFranco2020} and Dinh, Dumitru, and Franco~\cite{DinhDumitruFranco2020} investigated Audenaert's in-betweenness for alternative metrics such as generalized Hellinger, Bures and Wasserstein, and log-determinant divergences.
+Later studies by Dinh, Dumitru, and Franco~\cite{DinhDumitruFranco2018} examined order and norm interpolations for the distinct two-variable Kubo and Ando power means $P_t(A, B) = A^{1/2}\bigl(\frac{1}{2} I + \frac{1}{2}(A^{-1/2} B A^{-1/2})^t\bigr)^{1/t} A^{1/2}$, while Dumitru and Franco~\cite{DumitruFranco2020} and Dinh, Dumitru, and Franco~\cite{DinhDumitruFranco2020} investigated Audenaert's in-betweenness for alternative metrics such as generalized Hellinger, Bures and Wasserstein, and log-determinant divergences.
 To the best of our knowledge, however, across the literature through 2026 the entire interval $2 < p < 6$, the exact upper critical exponent $p_{\max}(2)$, the lower regime $p < 1/2$, the log-Euclidean and negative power means $p \le 0$ in general Schatten norms, and the two-parameter $(p, q)$ phase diagram for general Schatten $q$-norms remained open.
 
 \subsection{Main results}
@@ -164,7 +164,7 @@ in every dimension $n \ge 2$.
 
 \begin{theorem}[Schatten-$q$ Rigidity and Uniqueness of the Euclidean Metric]\label{thm:rigidity}
 For every dimension $n \ge 2$, every Schatten exponent $q \in [1, \infty] \setminus \{2\}$, and every $p > 1$, Schatten-$q$ distance monotonicity and weighted in-betweenness of $M_p(t; X, Y)$ fail on $\PP_n$.
-Consequently, $p_{\max}(q) = 1$ for every $q \in [1, \infty] \setminus \{2\}$, whereas $p_{\max}(2) = 2$: the Euclidean norm $q = 2$ is the unique Schatten norm admitting any distance-monotonic power mean with $p > 1$.
+Consequently, $p_{\max}(q) = 1$ for every $q \in [1, \infty] \setminus \{2\}$ (where the set of monotone exponents is not a priori assumed to be an interval), whereas $p_{\max}(2) = 2$: the Euclidean norm $q = 2$ is the unique Schatten norm admitting any distance-monotonic power mean with $p > 1$.
 \end{theorem}
 
 \begin{theorem}[$2 \times 2$ Euclidean Lower Critical Exponent $p_*$ and Complete $2 \times 2$ Phase Diagram]\label{thm:lower}
@@ -317,7 +317,8 @@ A continuous function $\phi$ on $[0, 1]$ whose right derivative is nonnegative a
 \end{proof}
 
 \begin{remark}[Dimension lifting]\label{rem:lifting}
-If $Z, Y \in \PP_2$ satisfy $\widetilde{g}_{p, q}(Z, Y) < 0$ (or $\|Y - M_p(t; X, Y)\|_q > \|Y - X\|_q$), then for every $n \ge 2$ the block-diagonal matrices $Z_n := Z \oplus I_{n - 2}$ and $Y_n := Y \oplus I_{n - 2}$ lie in $\PP_n$ and satisfy $M_p(t; X \oplus I_{n - 2}, Y \oplus I_{n - 2}) = M_p(t; X, Y) \oplus I_{n - 2}$ with identical differences and identical Schatten $q$-norms.
+If $X, Y \in \PP_2$ violate weighted in-betweenness ($\|Y - M_p(t; X, Y)\|_q > \|Y - X\|_q$), then for every $n \ge 2$ the block-diagonal matrices $X \oplus I_{n - 2}, Y \oplus I_{n - 2} \in \PP_n$ satisfy $M_p(t; X \oplus I_{n - 2}, Y \oplus I_{n - 2}) = M_p(t; X, Y) \oplus I_{n - 2}$ with identical differences and identical Schatten $q$-norms.
+Equivalently, if $\widetilde{g}_{p, q}(Z, Y) < 0$ for some $Z, Y \in \PP_2$, then by Theorem~\ref{thm:equiv} in dimension $2$ an in-betweenness violation exists in $\PP_2$ and lifts directly to $\PP_n$ (and likewise $\Delta_p(Z \oplus I_{n - 2}, Y \oplus I_{n - 2}) = \Delta_p(Z, Y) \oplus 0$, so the one-sided difference quotients of $\|\cdot\|_q$ at $(Z - Y) \oplus 0$ coincide verbatim with those at $Z - Y$, even when $q = 1$ and $(Z - Y) \oplus 0$ is singular).
 Hence every $2 \times 2$ counterexample lifts verbatim to every dimension $n \ge 2$.
 \end{remark}
 
@@ -337,8 +338,8 @@ Expand
 \]
 Since $2 r = 2/p \in [1, 2]$, the scalar function $x \mapsto x^{2r}$ is convex on $[0, \infty)$, so $t \mapsto \Tr(C(t)^{2r})$ is convex on $[0, 1]$ by Peierls's trace convexity.
 Since $r = 1/p \in [1/2, 1] \subset (0, 1]$, the function $x \mapsto x^r$ is operator concave on $[0, \infty)$ by L\"owner's theorem~\cite[Theorem~V.2.5]{Bhatia1997}, so $t \mapsto -2\Tr(Y C(t)^r)$ is convex because $Y \in \PP_n$.
-Hence $f$ is convex on $[0, 1]$.
-Since $f(0) = 0$ and $f(t) \ge 0$ for all $t \in [0, 1]$, convexity implies $f'(t) \ge f'(0) \ge 0$ for all $t \in [0, 1]$.
+Hence $f$ is convex and $C^1$ on $[0, 1]$.
+Since $f(0) = 0$ and $f(t) \ge 0$ for all $t \in [0, 1]$, its right derivative satisfies $f'_+(0) \ge 0$, and convexity implies $f'(t) \ge f'_+(0) \ge 0$ for all $t \in (0, 1]$.
 \end{proof}
 
 We now prove Theorem~\ref{thm:conj2}, showing that $p = 2$ is the exact upper boundary in every dimension $n \ge 2$.
@@ -581,16 +582,19 @@ Define the exact rational parameters
   p_- &:= \frac{18023710934283062873}{10^{20}}, & p_+ &:= \frac{18023710934283062874}{10^{20}}, \\
   y_0 &:= \frac{2533925273246700398}{10^{17}} > 1, & \alpha_0 &:= \frac{1856377095522251188}{10^{19}} \in (0, 1).
 \end{align*}
-Then $\alpha_0 y_0 > 1$, and rigorous 256-bit FLINT-Arb evaluation in \texttt{verify/verify\_zero\_float.py} certifies
+Rigorous 256-bit FLINT-Arb evaluation in \texttt{verify/verify\_zero\_float.py} certifies
 \[
   Q(\alpha_0, y_0; p_-) < -2.25 \times 10^{-19} < 0,
 \]
 which proves $p_* > p_-$ by Lemma~\ref{lem:pstar}(d).
-For the upper bound $p_* < p_+$, FLINT-Arb encloses the unique root $y_{\mathrm{hi}}(p_+)$ of~\eqref{eq:pstar-2} on $(y_{\mathrm{peak}}(p_+), \infty)$ by 95 steps of exact rational bisection starting from $[25, 26]$ (certifying $25 > y_{\mathrm{peak}}(p_+)$, $(1 - p_+)\psi(y_{\mathrm{hi}}^-) > 2 p_+(1 + p_+)$, and $(1 - p_+)\psi(y_{\mathrm{hi}}^+) < 2 p_+(1 + p_+)$), and certifies over the entire interval $y_{\mathrm{box}} = [y_{\mathrm{hi}}^-, y_{\mathrm{hi}}^+]$ that
+For the upper bound $p_* < p_+$, FLINT-Arb certifies $25 > y_{\mathrm{peak}}(p_+)$, $(1 - p_+)\psi(25) > 2 p_+(1 + p_+)$, and $(1 - p_+)\psi(26) < 2 p_+(1 + p_+)$.
+Because $\psi(y_{\mathrm{peak}}(p_+)) > \psi(25) > \frac{2 p_+(1 + p_+)}{1 - p_+}$, this certifies $F(p_+) > 0$ and hence $p_+ < p_{\mathrm{crit}}$, so $y_{\mathrm{hi}}(p_+) \in (25, 26)$ and $\Phi(p_+)$ are well-defined.
+Starting from $[25, 26]$, 95 steps of exact rational bisection enclose $y_{\mathrm{hi}}(p_+) \in y_{\mathrm{box}} = [y_{\mathrm{hi}}^-, y_{\mathrm{hi}}^+]$ strictly above $y_{\mathrm{peak}}(p_+)$, and FLINT-Arb certifies over the entire interval $y_{\mathrm{box}}$ that
 \[
   h_{p_+}(y_{\mathrm{box}}) - 2\sqrt{1 - 2 p_+} < -2.49 \times 10^{-20} < 0.
 \]
 By Lemma~\ref{lem:pstar}(c),(d), this implies $\Phi(p_+) < 0$, hence $\inf_{\alpha \in [0, 1],\, y > 0} Q(\alpha, y; p_+) \ge 0$ and $p_* \in (p_-, p_+)$.
+The enclosure for $r_* = 1/p_*$ follows immediately from $1/p_+$ and $1/p_-$.
 
 \smallskip
 \emph{Proof of~\textup{(a)}: All-$n$ failure for $p \in (0, p_*)$ ($q = 2$) and for all $p \le 0$ (all $q \in [1, \infty]$).}
@@ -651,7 +655,8 @@ Since $|\lambda_-| > \lambda_+ > 0$ implies $|\lambda_-|^{q - 1} \ge \lambda_+^{
   \bigl(G_q(M_0)\bigr)_{11} = \lambda_+^{q - 1} (v_+)_{1}^2 - |\lambda_-|^{q - 1} (v_-)_{1}^2 \le |\lambda_-|^{q - 1}\bigl((v_+)_{1}^2 - (v_-)_{1}^2\bigr) < 0
 \]
 for every $1 \le q < \infty$, and for $q = \infty$, $(G_\infty(M_0))_{11} = -(v_-)_{1}^2 < 0$.
-Thus~\eqref{eq:p-le-0-limit} is strictly negative for every $p \le 0$ and every $q \in [1, \infty]$, completing the proof of~\textup{(a)}.
+Thus~\eqref{eq:p-le-0-limit} is strictly negative for every $p \le 0$ and every $q \in [1, \infty]$.
+Choosing $z > 0$ sufficiently small so that $\Tr\bigl(G_q(M(z))(W^{(p)}(z) \circ (u_2 u_2^*))\bigr) < 0$ and then choosing $\varepsilon > 0$ sufficiently small yields $g_{p, q}(Z(z), Y_\varepsilon) < 0$ with $Z(z), Y_\varepsilon \in \PP_2$, completing the proof of~\textup{(a)}.
 
 \smallskip
 \emph{Proof of~\textup{(b)}: All-dimension rank-one characterization on $(0, 1]$.}
@@ -846,7 +851,7 @@ The computer-assisted 20-digit enclosures of $p_*$, $r_*$, and $p_{\mathrm{op}}$
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{Certified exact rational $2 \times 2$ witnesses $(Z, Y) \in \PP_2(\QQ)^2$ with $Z = \diag(1, z)$, $Y = U\diag(y_1, y_2) U^T$, $U = \begin{pmatrix} c & -s \\ s & c \end{pmatrix}$ ($c^2 + s^2 = 1$), verified in both exact $\QQ$ (Layer~1 and Lean~4) and direct FLINT-Arb in-betweenness violation $\|Y - M_p(t; X, Y)\|_q - \|Y - X\|_q > 0$.}
+\caption{Certified exact rational $2 \times 2$ witnesses $(Z, Y) \in \PP_2(\QQ)^2$ with $Z = \diag(1, z)$, $Y = U\diag(y_1, y_2) U^T$, $U = \begin{pmatrix} c & -s \\ s & c \end{pmatrix}$ ($c^2 + s^2 = 1$), verified in both exact $\QQ$ (Layer~1 and Lean~4) and direct FLINT-Arb in-betweenness violation $\|Y - M_p(t; X, Y)\|_q - \|Y - X\|_q > 0$. (For Theorem~\ref{thm:conj2}, convenient rational Pythagorean angles $(c, s)$ are chosen rather than the asymptotic curve $s^2 = z/2$.)}
 \label{tab:witnesses}
 \begin{tabular}{@{}llllllll@{}}
 \toprule
@@ -877,7 +882,7 @@ Three natural questions remain open for future work:
   \item For $q \in [1, \infty] \setminus \{2\}$, what is the exact set of Schatten-$q$ monotone exponents in $(0, 1]$ (in particular, does monotonicity hold throughout $[1/2, 1]$ for every unitarily invariant norm, and what is $\inf\{p > 0 : M_p \text{ is Schatten-}q \text{ monotone}\} \in [0, 1/2]$)?
 \end{enumerate}
 
-\begin{thebibliography}{11}
+\begin{thebibliography}{12}
 
 \bibitem{Ando1988}
 T.~Ando,
